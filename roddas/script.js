@@ -77,11 +77,56 @@
   }, { threshold: 0.6 });
   $$("[data-count]").forEach((el) => countIO.observe(el));
 
-  /* ---------- scone power labels ---------- */
-  $$(".card[data-g]").forEach((card) => {
-    const n = Math.max(1, Math.round(+card.dataset.g / 30));
-    $(".scones", card).textContent = `≈ ${n} scone${n > 1 ? "s" : ""} worth`;
-  });
+  /* ---------- size picker ---------- */
+  const SIZES = [
+    { g: 28,  img: "pot-40g.webp",  s: 0.05, name: "The Single", desc: "A tiny portion pot — the cream tea for one you'll spot on hotel and café trays." },
+    { g: 40,  img: "pot-40g.webp",  s: 0.12, name: "The Picnic Pot", desc: "Peel, dollop, smile. Perfect for lunchboxes, picnics and train journeys to Cornwall." },
+    { g: 113, img: "pot-113g.webp", s: 0.35, name: "The Weekday Treat", desc: "Enough for two people and a plate of scones. Or one person and no witnesses." },
+    { g: 227, img: "pot-227g.webp", s: 0.55, name: "The Classic", desc: "The one you'll find in most chiller aisles. Perfect for a proper cream tea for four." },
+    { g: 453, img: "pot-453g.webp", s: 0.75, name: "The Family Feast", desc: "For birthdays, Sunday teas and anyone who considers 'a dollop' a unit of measurement." },
+    { g: 907, img: "pot-907g.webp", s: 1,    name: "The Big One", desc: "Nearly a kilo. For cafés, village fêtes, weddings — or a very ambitious weekend." },
+  ];
+  const stageImg = $(".stage-img");
+  const pills = $$(".size-pills button");
+  const rangeInput = $(".size-range");
+  const weight = $(".stage-weight b");
+  const sizeName = $(".size-name");
+  const sizeDesc = $(".size-desc");
+  const sconeN = $(".scone-n");
+  const sconeGrid = $(".scone-grid");
+  let current = -1;
+  function pickSize(i) {
+    if (i === current) return;
+    const d = SIZES[i];
+    const first = current === -1;
+    current = i;
+    pills.forEach((p, j) => { p.classList.toggle("on", j === i); p.setAttribute("aria-selected", j === i); });
+    rangeInput.value = i;
+    const apply = () => {
+      stageImg.src = `img/${d.img}`;
+      stageImg.alt = `Rodda's Cornish clotted cream ${d.g}g`;
+      stageImg.style.setProperty("--s", d.s);
+      stageImg.classList.remove("swap");
+    };
+    if (first || reduce) apply();
+    else { stageImg.classList.add("swap"); setTimeout(apply, 320); }
+    // count the weight up/down
+    const from = +weight.textContent || d.g, t0 = performance.now();
+    const tick = (t) => {
+      const p = reduce ? 1 : clamp((t - t0) / 600, 0, 1);
+      weight.textContent = Math.round(from + (d.g - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    sizeName.textContent = d.name;
+    sizeDesc.textContent = d.desc;
+    const n = Math.max(1, Math.round(d.g / 28));
+    sconeN.textContent = `≈ ${n}`;
+    sconeGrid.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--i:${k}"></i>`).join("");
+  }
+  pills.forEach((p, i) => p.addEventListener("click", () => pickSize(i)));
+  rangeInput.addEventListener("input", () => pickSize(+rangeInput.value));
+  pickSize(3);
 
   /* ---------- scroll-driven effects ---------- */
   const bar = $(".progress span");
@@ -89,8 +134,8 @@
   const pan = $(".pan");
   const crustPct = $(".crust-pct");
   const story = $(".story");
-  const range = $(".range");
-  const track = $(".range-track");
+  const range = $(".family");
+  const track = $(".family-track");
   const floaters = $$(".float");
   const heroVisual = $(".tub-3d");
   let lastY = 0;
@@ -189,6 +234,7 @@
     empty: "Your scone is waiting…",
     jamOnly: "Jam down. Now the cream goes on top, like a crown. 👑",
     creamFirst: "Ah. Cream first? That's the Devon way. Delicious — but don't say it too loud in Truro. 😬",
+    whipped: "Whipped cream?! Rodda's call that \"utterly improper\". Clotted only, please. 🙅",
     cornish: "Proper job! Jam first, cream on top. That's the Cornish way. 🏆",
     berry: "Strawberry on top? Now you're just showing off. 🍓",
     tower: "This is no longer a scone. It's architecture. 🏗️",
@@ -207,7 +253,7 @@
       setVerdict(lines.empty);
       return;
     }
-    if (order.length >= 9) { setVerdict(lines.tower, "devon"); return; }
+    if (order.length >= 9) { setVerdict(lines.tower, "bad"); return; }
     order.push(what);
     const layer = document.createElement("div");
     layer.className = `layer ${what}`;
@@ -216,9 +262,10 @@
 
     const firstJam = order.indexOf("jam");
     const firstCream = order.indexOf("cream");
-    if (order.length > 5) setVerdict(lines.tower);
+    if (what === "whipped") setVerdict(lines.whipped, "bad");
+    else if (order.length > 5) setVerdict(lines.tower);
     else if (what === "berry" && firstCream > -1) setVerdict(lines.berry, "good");
-    else if (firstCream > -1 && (firstJam === -1 || firstCream < firstJam)) setVerdict(lines.creamFirst, "devon");
+    else if (firstCream > -1 && (firstJam === -1 || firstCream < firstJam)) setVerdict(lines.creamFirst, "bad");
     else if (firstJam > -1 && firstCream > firstJam) setVerdict(lines.cornish, "good");
     else if (firstJam > -1) setVerdict(lines.jamOnly);
   }));
@@ -234,7 +281,9 @@
     "On a mince pie. It's December — no notes.",
     "Swirled into a bowl of fresh raspberries.",
     "Scooped straight from the pot. Eye contact optional.",
-    "On a Cornish splitt, the way great-gran did it.",
+    "On a Cornish split, the way great-gran did it.",
+    "Vanilla clotted cream on a warm brownie. Rodda's own idea, to be fair.",
+    "Rodda's fudge, crumbled over a spoonful. Dentists, look away.",
     "On top of a sticky toffee pudding. Lie down afterwards.",
     "In hot chocolate, with a marshmallow chaser.",
     "On a hot cross bun. Easter can come early.",
