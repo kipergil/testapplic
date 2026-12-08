@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rodda's Cornish Clotted Cream — A Spoonful of Wonderful (Demo)</title>
+<meta name="description" content="A demo one-pager introducing Rodda's Cornish clotted cream to new fans: every size, the wider Rodda's family, the proper cream tea, and some gloriously silly ways to eat it." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/hero-pot.webp" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">Rodda's<small>Keepers of the cream since 1890</small></a>
+  <nav>
+    <a href="#story">Our Story</a>
+    <a href="#sizes">Sizes</a>
+    <a href="#family">The Family</a>
+    <a href="#serve">Cream Tea</a>
+    <a href="#silly">Silly Ways</a>
+  </nav>
+  <a href="https://www.roddas.co.uk/shop/" target="_blank" rel="noopener" class="btn btn-small magnetic">Shop</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="img/bird.webp" alt="" class="float bird b1" data-depth="0.7" />
+      <img src="img/bird.webp" alt="" class="float bird b2" data-depth="0.4" />
+      <span class="float f1" data-depth="0.6">🍓</span>
+      <span class="float f2 scone" data-depth="0.3"></span>
+      <span class="float f3" data-depth="0.8">🍓</span>
+      <span class="float f4 scone small" data-depth="0.5"></span>
+      <span class="wave w1"></span><span class="wave w2"></span>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Keepers of the cream since 1890</p>
+      <h1 class="split">A spoonful<br />of <em>wonderful.</em></h1>
+      <p class="lede reveal">New to clotted cream? Meet Rodda's — rich Cornish milk, gently baked until
+        a delicate golden crust rises to the top. Made by the same family, on the same site,
+        for five generations.</p>
+      <div class="hero-ctas reveal">
+        <a href="#sizes" class="btn magnetic">Find your size</a>
+        <a href="#serve" class="btn btn-ghost magnetic">Jam first? →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="halo"></div>
+      <img src="img/swirl.webp" alt="" class="halo-swirl" />
+      <div class="tub-3d">
+        <img src="img/hero-pot.webp" alt="" class="hero-pot" />
+        <div class="pot-shadow"></div>
+      </div>
+      <img src="img/pot-40g.webp" alt="" class="orbit-pot" />
+      <div class="badge">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+          <text><textPath href="#circ" textLength="462">CORNISH CLOTTED CREAM · PDO · SINCE 1890 · </textPath></text>
+        </svg>
+        <b>PDO</b>
+      </div>
+    </div>
+
+    <a href="#story" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Keepers of the cream</span><i>✦</i><span>Jam first</span><i>✦</i><span>Golden crust</span><i>✦</i>
+      <span>Since 1890</span><i>✦</i><span>Cornish milk</span><i>✦</i><span>Never whipped</span><i>✦</i>
+      <span>Keepers of the cream</span><i>✦</i><span>Jam first</span><i>✦</i><span>Golden crust</span><i>✦</i>
+      <span>Since 1890</span><i>✦</i><span>Cornish milk</span><i>✦</i><span>Never whipped</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- STORY / PROCESS -->
+  <section id="story" class="story">
+    <div class="story-sticky">
+      <div class="pan" aria-hidden="true">
+        <div class="pan-cream"><div class="pan-crust"></div></div>
+        <div class="steam"><span></span><span></span><span></span></div>
+      </div>
+      <p class="pan-caption">Crust-o-meter: <b class="crust-pct">0</b>%</p>
+    </div>
+    <div class="story-steps">
+      <p class="eyebrow reveal">What actually is it?</p>
+      <h2 class="reveal">Not whipped. Not double.<br /><em>Clotted.</em></h2>
+      <article class="step reveal">
+        <span class="step-n">01</span>
+        <h3>Rich milk from west Cornwall</h3>
+        <p>Every drop comes from farms within Cornwall, all Red Tractor certified. Sea breezes and a
+          mild climate make for distinctively rich, creamy milk.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-n">02</span>
+        <h3>Gently baked</h3>
+        <p>The cream is baked slowly and gently. This is where the magic happens — no rushing,
+          just the traditional Cornish method used for generations.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-n">03</span>
+        <h3>The best bits rise</h3>
+        <p>As it cooks, the tastiest and richest parts rise to the top. Underneath it turns silky,
+          smooth and thick enough to stand a spoon in.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-n">04</span>
+        <h3>That golden crust</h3>
+        <p>The delicate golden crust is Rodda's mark of quality. Nothing beats breaking through the
+          seal with a spoon to find the smooth cream below.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history">
+    <div class="history-photo reveal">
+      <img src="img/history.webp" alt="Archive black-and-white photo of clotted cream being made by hand" loading="lazy" />
+      <span class="tape">Est. 1890</span>
+    </div>
+    <div class="history-copy">
+      <p class="eyebrow reveal">From a farmhouse kitchen</p>
+      <h2 class="reveal">Eliza Jane started it.<br /><em>Five generations</em> kept it going.</h2>
+      <ol class="timeline">
+        <li class="reveal"><b>1890</b><span>Eliza Jane Rodda starts making Cornish clotted cream in her farmhouse kitchen, in the heart of Cornwall.</span></li>
+        <li class="reveal"><b>1920</b><span>The cream travels up to London. The rest of the country starts to catch on.</span></li>
+        <li class="reveal"><b>2003</b><span>Rodda's flies on Concorde's very last flight. Supersonic scones.</span></li>
+        <li class="reveal"><b>Today</b><span>Fifth generation, same site, same method — loved from Land's End to John O'Groats, and as far as Australia and Asia.</span></li>
+      </ol>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="1890">0</b><span>first batch</span></div>
+        <div class="stat reveal"><b data-count="5">0</b><span>generations of Roddas</span></div>
+        <div class="stat reveal"><b data-count="130" data-suffix="+">0</b><span>years of practice</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZE PICKER -->
+  <section id="sizes" class="sizes">
+    <div class="sizes-head">
+      <p class="eyebrow reveal">Cornish clotted cream</p>
+      <h2 class="reveal">Six sizes.<br /><em>Zero</em> wrong answers.</h2>
+      <p class="reveal">From a single-scone portion to a tub fit for a village fête. Pick one.</p>
+    </div>
+
+    <div class="picker">
+      <div class="stage">
+        <div class="stage-ring"><span></span></div>
+        <img class="stage-img" src="img/pot-227g.webp" alt="Rodda's Cornish clotted cream 227g pot" />
+        <div class="stage-weight"><b>227</b>g</div>
+      </div>
+
+      <div class="picker-info">
+        <div class="size-pills" role="tablist" aria-label="Choose a size">
+          <button role="tab" data-size="0">28g</button>
+          <button role="tab" data-size="1">40g</button>
+          <button role="tab" data-size="2">113g</button>
+          <button role="tab" data-size="3" class="on">227g</button>
+          <button role="tab" data-size="4">453g</button>
+          <button role="tab" data-size="5">907g</button>
+        </div>
+        <input type="range" class="size-range" min="0" max="5" step="1" value="3" aria-label="Size slider" />
+        <h3 class="size-name">The Classic</h3>
+        <p class="size-desc">The one you'll find in most chiller aisles. Perfect for a proper cream tea for four.</p>
+        <div class="scone-count">
+          <p><b class="scone-n">≈ 8</b> scones' worth of cream*</p>
+          <div class="scone-grid" aria-hidden="true"></div>
+        </div>
+        <p class="small-print">*Our rough maths: a generous ~28g per scone. Rodda's would probably say "add more".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILY (horizontal scroll) -->
+  <section id="family" class="family">
+    <div class="family-sticky">
+      <div class="family-head">
+        <p class="eyebrow">The wider Rodda's family</p>
+        <h2>Same Cornish milk.<br /><em>More ways to enjoy it.</em></h2>
+      </div>
+      <div class="family-track">
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/vanilla.webp" alt="Rodda's vanilla clotted cream pot" loading="lazy" /></div>
+          <span class="tag">Vanilla clotted cream</span>
+          <h3>The Twist</h3>
+          <p>Rich Cornish clotted cream with the sweetness of vanilla. Made for warm chocolate brownies and topping desserts.</p>
+        </article>
+
+        <article class="card tilt photo">
+          <div class="card-art"><img src="img/vanilla-brownie.webp" alt="Vanilla clotted cream on a chocolate brownie" loading="lazy" /></div>
+          <span class="tag">Serving suggestion</span>
+          <h3>Brownie + Vanilla</h3>
+          <p>A dollop on a warm brownie. The cream slowly slumps. You slowly forget your worries.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/butter.webp" alt="Rodda's classic churned Cornish butter" loading="lazy" /></div>
+          <span class="tag">Churned Cornish butter</span>
+          <h3>Butter as it should be</h3>
+          <p>Rich, golden and beautifully marbled, churned the old-fashioned way — like great-great-grandmother did.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/milk.webp" alt="Rodda's Cornish milk bottles" loading="lazy" /></div>
+          <span class="tag">Fresh Cornish milk</span>
+          <h3>The Secret Ingredient</h3>
+          <p>The milk behind the cream, now bottled too. A favourite of Cornish baristas. Cappuccinos have never felt so Cornish.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/creamy-top.webp" alt="Rodda's Creamy Top whole milk" loading="lazy" /></div>
+          <span class="tag">Creamy Top milk</span>
+          <h3>Unhomogenised. Uncomplicated.</h3>
+          <p>The cream rises naturally to the top, just like old-fashioned glass-bottle milk. Shake it or steal it.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/shortbread.webp" alt="Rodda's clotted cream shortbread tin" loading="lazy" /></div>
+          <span class="tag">Clotted cream shortbread</span>
+          <h3>The Crumbly One</h3>
+          <p>Melt-in-the-mouth and deliciously buttery, in a milk-churn tin. If you're feeling kind, it makes a perfect present.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/shortbread-flavoured.webp" alt="Rodda's chocolate and lemon clotted cream shortbread tins" loading="lazy" /></div>
+          <span class="tag">Chocolate &amp; lemon shortbread</span>
+          <h3>The New Arrivals</h3>
+          <p>Chocolate, or lemon, both with clotted cream. The perfect companion for a cup of tea.</p>
+        </article>
+
+        <article class="card tilt">
+          <div class="card-art"><img src="img/fudge.webp" alt="Rodda's clotted cream fudge tin, 175g" loading="lazy" /></div>
+          <span class="tag">Clotted cream fudge · 175g</span>
+          <h3>The Four O'Clock Treat</h3>
+          <p>Fudge made with Cornish clotted cream. An irresistible afternoon pick-me-up (and an easy gift).</p>
+        </article>
+
+        <div class="family-end">
+          <a href="https://www.roddas.co.uk/things-we-make/" target="_blank" rel="noopener" class="btn magnetic">See everything they make ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREAM TEA -->
+  <section id="serve" class="serve">
+    <div class="serve-copy">
+      <p class="eyebrow reveal">How to serve it best</p>
+      <h2 class="reveal">The perfect cream tea:<br /><em>jam first.</em></h2>
+      <p class="reveal">Rodda's have well over a hundred years of expertise, and even a University of
+        Sheffield study on their side. Build your scone below. Cornwall is watching.</p>
+
+      <div class="builder-controls reveal">
+        <button class="btn magnetic" data-add="jam">+ Jam</button>
+        <button class="btn magnetic" data-add="cream">+ Clotted cream</button>
+        <button class="btn btn-ghost magnetic" data-add="whipped">+ Whipped cream</button>
+        <button class="btn btn-ghost magnetic" data-add="berry">+ Strawberry</button>
+        <button class="btn btn-ghost" data-add="reset">↺ Start again</button>
+      </div>
+      <p class="verdict" aria-live="polite">Your scone is waiting…</p>
+    </div>
+
+    <div class="builder" aria-hidden="true">
+      <div class="plate"></div>
+      <div class="stack">
+        <div class="layer scone-half"></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule reveal"><span>01</span><h4>Break, don't cut</h4><p>Split your scone in half by breaking it — never with a knife. Aim for a scone 4–7cm across.</p></div>
+      <div class="rule reveal"><span>02</span><h4>Jam first</h4><p>Spread the jam first, leaving a little space around the edge. Very important.</p></div>
+      <div class="rule reveal"><span>03</span><h4>Cream on top</h4><p>Clotted cream sits proudly on top. Never whipped cream — that's utterly improper.</p></div>
+      <div class="rule reveal"><span>04</span><h4>Tea, then milk</h4><p>Pour the tea first, then milk. Spoon on the saucer, and no outstretched little fingers, please.</p></div>
+      <figure class="rule rule-img reveal">
+        <img src="img/scone-guide.webp" alt="Diagram of the scientifically perfect scone: jam first, clotted cream on top" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- SILLY WAYS -->
+  <section id="silly" class="silly">
+    <div class="silly-head">
+      <p class="eyebrow reveal">Off-menu</p>
+      <h2 class="reveal">Silly ways to eat it</h2>
+      <p class="sub reveal"><em>(not officially endorsed by anyone's nan)</em></p>
+      <p class="reveal">Tap a card to flip it.</p>
+    </div>
+
+    <div class="flip-grid">
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>☕</span><h4>The Cornish Flat White</h4></div><div class="back"><p>Rodda's milk in the coffee, a teaspoon of clotted cream stirred in. It melts into a buttery cloud.</p></div></div></button>
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>🌙</span><h4>The 2am Fridge Raid</h4></div><div class="back"><p>No scone. No plate. Just you, a teaspoon, a 113g pot and the fridge light. We don't judge. Much.</p></div></div></button>
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>🥔</span><h4>Mash, But Make It Posh</h4></div><div class="back"><p>Swap the butter in your mash for a big spoonful. Sunday dinner just got promoted.</p></div></div></button>
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>🍫</span><h4>Hot Choc Hat</h4></div><div class="back"><p>A dollop on hot chocolate, slowly sinking like a very happy iceberg.</p></div></div></button>
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>🍪</span><h4>Shortbread Sandwich</h4></div><div class="back"><p>Two Rodda's shortbread fingers, jam and cream in the middle. A cream tea you can eat on the bus.</p></div></div></button>
+      <button class="flip reveal"><div class="flip-inner"><div class="front"><span>🥄</span><h4>The Crust Heist</h4></div><div class="back"><p>Open a fresh pot. Take only the golden crust. Put the lid back. Blame the cat.</p></div></div></button>
+    </div>
+
+    <div class="spinner reveal">
+      <div class="spoon-wheel" aria-hidden="true">🥄</div>
+      <div>
+        <h3>Can't decide? Spin the spoon.</h3>
+        <p class="spin-result" aria-live="polite">Your destiny awaits.</p>
+        <button class="btn magnetic spin-btn">Spin it</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section class="recipes">
+    <div class="recipes-copy">
+      <p class="eyebrow reveal">Not just for scones</p>
+      <h2 class="reveal">Make dishes special with a <em>spoonful of wonderful.</em></h2>
+      <p class="reveal">Rodda's have a whole recipe library. A few to start with:</p>
+      <div class="chips">
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/proper-cornish-scones/">Proper Cornish scones</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/croissant-bread-and-butter-pudding/">Croissant bread &amp; butter pudding</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/pommes-dauphinoise/">Pommes dauphinoise</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/saffron-buns/">Cornish saffron buns</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/earl-grey-clotted-cream-cheesecake/">Earl Grey cheesecake</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/sticky-toffee-pudding/">Sticky toffee pudding</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/clotted-cream-hot-cross-buns/">Clotted cream hot cross buns</a>
+        <a class="chip reveal" target="_blank" rel="noopener" href="https://www.roddas.co.uk/recipes/creamy-turkey-curry/">Creamy turkey curry</a>
+      </div>
+    </div>
+    <div class="recipes-photo reveal">
+      <img src="img/cream-tea.webp" alt="Scones topped with jam and Rodda's clotted cream on a blue patterned plate" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="find" class="cta">
+    <img src="img/swirl.webp" alt="" class="cta-swirl" aria-hidden="true" />
+    <h2 class="split-on-view">Go on. <em>Treat yourself.</em></h2>
+    <p>Find Rodda's in the chiller aisle at Waitrose, Sainsbury's, Co-op, Asda and Morrisons — or have it sent straight to your door.</p>
+    <div class="cta-row">
+      <a href="https://www.roddas.co.uk/shop/" target="_blank" rel="noopener" class="btn btn-big magnetic">Cream by post ↗</a>
+      <button class="btn btn-big btn-ghost magnetic dollop-btn">Drop a dollop 🥄</button>
+    </div>
+    <p class="society">Hosting a charity cream tea? Rodda's and Tiptree give away up to 50,000 portions a year through
+      <a href="https://www.creamteasociety.co.uk/" target="_blank" rel="noopener">The Cream Tea Society</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>Rodda's</b> · Keepers of the cream since 1890 · <a href="https://www.roddas.co.uk/" target="_blank" rel="noopener">roddas.co.uk</a></p>
+  <p class="disclaimer">Unofficial demo / concept page made for design exploration. Not produced by or affiliated with A.E. Rodda &amp; Son. Product images, names and facts are from roddas.co.uk; check there for current range and details.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
   "buildCommand": "echo 'Static site'",
   "outputDirectory": ".",
   "routes": [
+    { "src": "/roddas", "status": 308, "headers": { "Location": "/roddas/" } },
+    { "handle": "filesystem" },
     {
       "src": "/(?!.*\\.(?:js|css|png|jpg|jpeg|gif|svg|avif|ico|woff|woff2)$)(.*)",
       "dest": "/index.html"
