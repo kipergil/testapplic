@@ -1,7 +1,22 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* hero reel: always try to autoplay (muted), retry on first interaction, and offer a play/pause toggle */
   const reel = document.querySelector(".reel-video");
-  if (reel && reduce) { reel.removeAttribute("autoplay"); reel.pause(); }
+  const reelBtn = document.querySelector(".reel-toggle");
+  if (reel) {
+    reel.muted = true; reel.defaultMuted = true; reel.playsInline = true;
+    const sync = () => { if (reelBtn) { reelBtn.classList.toggle("paused", reel.paused); reelBtn.setAttribute("aria-label", reel.paused ? "Play video" : "Pause video"); } };
+    const tryPlay = () => { const p = reel.play(); if (p && p.catch) p.catch(sync); };
+    reel.addEventListener("play", sync); reel.addEventListener("pause", sync);
+    tryPlay();
+    ["pointerdown", "touchstart", "keydown", "scroll", "click"].forEach(ev =>
+      window.addEventListener(ev, () => { if (reel.paused && !reel.dataset.userPaused) tryPlay(); }, { once: true, passive: true }));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && reel.paused && !reel.dataset.userPaused) tryPlay(); });
+    if (reelBtn) reelBtn.addEventListener("click", () => {
+      if (reel.paused) { delete reel.dataset.userPaused; tryPlay(); } else { reel.dataset.userPaused = "1"; reel.pause(); }
+    });
+    sync();
+  }
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
