@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dadash — Fresh, Hand-Stretched Börek · Camden Market, London (Demo)</title>
+<meta name="description" content="Dadash is Kubra and Onur's handmade börek bakery in Camden Market, London. Sarıyer-style börek, stretched by hand every morning." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<link rel="preload" as="image" href="img/spiral.webp" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="#1b1613" />
+      <circle cx="100" cy="100" r="90" fill="#f6ead8" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#7a1420" stroke-width="3" />
+      <path d="M52 128 h96 a48 34 0 0 1 -96 0z" fill="#7a1420" />
+      <rect x="80" y="158" width="40" height="7" rx="3" fill="#7a1420" />
+      <g font-family="'Bowlby One', Impact, sans-serif" fill="#1b1613" text-anchor="middle" transform="rotate(-8 100 100)">
+        <text x="96" y="84" font-size="40">DA</text>
+        <text x="102" y="124" font-size="44">DASH</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="spiral-progress" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><path class="sp-bg" pathLength="1" d="" /><path class="sp-fg" pathLength="1" d="" /></svg>
+</div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="brand"><svg><use href="#logo" /></svg><span>Dadash</span></a>
+  <nav>
+    <a href="#stretch">The Stretch</a>
+    <a href="#story">Our Story</a>
+    <a href="#menu">Börek</a>
+    <a href="#sariyer">Sarıyer?</a>
+    <a href="#find">Find Us</a>
+  </nav>
+  <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener" class="btn btn-small magnetic">@dadashlondon</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="pill reveal"><i class="dot"></i><span class="open-text">Camden Market · London</span></p>
+      <h1 class="split">Hand-stretched.<br /><em>Every</em> morning.</h1>
+      <p class="lede reveal">We're Kubra and Onur. We make Sarıyer-style börek the slow way —
+        dough stretched by hand until you can see through it, filled, rolled and baked fresh
+        every day at our little counter in Camden.</p>
+      <div class="hero-ctas reveal">
+        <a href="#menu" class="btn magnetic">See the börek</a>
+        <a href="#find" class="btn btn-ghost magnetic">Find us →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="board"></div>
+      <div class="plate">
+        <img src="img/spiral.webp" alt="" class="hero-spiral" />
+      </div>
+      <svg class="ring" viewBox="0 0 300 300">
+        <defs><path id="ringp" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0" /></defs>
+        <text><textPath href="#ringp" textLength="820">FRESH · HANDCRAFTED · BÖREK · AFİYET OLSUN · FRESH · HANDCRAFTED · BÖREK · </textPath></text>
+      </svg>
+      <svg class="stamp"><use href="#logo" /></svg>
+      <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+    </div>
+    <a href="#stretch" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sarıyer böreği</span><i>◎</i><span>Stretched by hand</span><i>◎</i><span>Baked this morning</span><i>◎</i>
+      <span>Afiyet olsun</span><i>◎</i><span>Made by two people</span><i>◎</i><span>Camden Market</span><i>◎</i>
+      <span>Sarıyer böreği</span><i>◎</i><span>Stretched by hand</span><i>◎</i><span>Baked this morning</span><i>◎</i>
+      <span>Afiyet olsun</span><i>◎</i><span>Made by two people</span><i>◎</i><span>Camden Market</span><i>◎</i>
+    </div>
+  </div>
+
+  <!-- THE STRETCH (pinned) -->
+  <section id="stretch" class="stretch">
+    <div class="stretch-sticky">
+      <div class="paper" aria-hidden="true">
+        <p class="paper-head">The Dadash Times</p>
+        <p class="paper-sub">London · Printed fresh daily · Price: one börek</p>
+        <div class="paper-cols">
+          <p><b>HAND-STRETCHED DOUGH SO THIN YOU CAN READ THIS THROUGH IT.</b> Local couple refuse to use a machine, insist "your hands know when it's ready". Queue forms. Nobody minds.</p>
+          <p><b>BUTTER SHORTAGE AVERTED.</b> Sources close to the counter confirm every layer is brushed by hand. Experts call it "frankly excessive". Customers call it "another one, please".</p>
+          <p><b>WEATHER:</b> Flaky, with a strong chance of crumbs on your jumper. Outlook golden. Carry napkins.</p>
+        </div>
+      </div>
+      <div class="dough" aria-hidden="true"><span class="hand h1">🖐️</span><span class="hand h2">🖐️</span></div>
+      <svg class="roll" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="" /></svg>
+      <div class="stretch-copy">
+        <p class="eyebrow">How it starts</p>
+        <h2 class="stretch-title">First, we <em>stretch.</em></h2>
+        <ol class="stretch-steps">
+          <li data-step="0"><b>01 · Rest</b> A small ball of dough, rested overnight.</li>
+          <li data-step="1"><b>02 · Stretch</b> Pulled by hand across the whole counter. No machine.</li>
+          <li data-step="2"><b>03 · See-through</b> Thin enough to read a newspaper through.</li>
+          <li data-step="3"><b>04 · Fill &amp; roll</b> Buttered, filled, rolled into a long coil. Into the oven.</li>
+        </ol>
+        <p class="thin-meter">Thinness: <b class="thin-pct">0</b>%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="story-head">
+      <p class="eyebrow reveal">Our story</p>
+      <h2 class="reveal">Two people.<br /><em>One rolling pin.</em></h2>
+      <p class="reveal story-lede">Dadash is a small thing made by two people who love feeding others.
+        No investors, no factory, no shortcuts — just us, a counter, and a lot of butter.</p>
+    </div>
+
+    <div class="polaroids">
+      <figure class="polaroid p1 reveal tilt"><img src="img/couple.webp" alt="Kubra and Onur smiling together in their bakery" loading="lazy" /><figcaption>Kubra &amp; Onur</figcaption></figure>
+      <figure class="polaroid p2 reveal tilt"><img src="img/onur.webp" alt="Onur preparing börek at the counter" loading="lazy" /><figcaption>Onur, mid-fold</figcaption></figure>
+      <figure class="polaroid p3 reveal tilt"><img src="img/interview.webp" alt="Kubra and Onur being interviewed in the shop" loading="lazy" /><figcaption>"Londra'da Türk şefler"</figcaption></figure>
+    </div>
+
+    <ol class="timeline">
+      <li class="reveal"><span class="when">Back home</span>
+        <h3>It starts in a Turkish kitchen</h3>
+        <p><mark class="ph" title="Placeholder — to be replaced with Kubra and Onur's own words">We grew up with börek on the table — at breakfast, after school, whenever guests arrived. Somewhere along the way, making it became the thing we were happiest doing.</mark></p></li>
+      <li class="reveal"><span class="when">London</span>
+        <h3>A long way from Sarıyer</h3>
+        <p><mark class="ph" title="Placeholder — to be replaced with Kubra and Onur's own words">We came to London, looked for the börek we missed, and couldn't find it. So we decided to make it ourselves.</mark></p></li>
+      <li class="reveal"><span class="when">Spring 2026</span>
+        <h3>268 Hackney Road</h3>
+        <p>Our first shop. The previous tenant had left all the equipment behind, so we rolled up our sleeves and got to work. We stretched the dough in the window so everyone walking past could watch.</p></li>
+      <li class="reveal"><span class="when">A new chapter</span>
+        <h3>"Dadash is moving!"</h3>
+        <p>Hackney gave us our first regulars and our first queue. Then a bigger adventure came calling.</p></li>
+      <li class="reveal now"><span class="when">Today</span>
+        <h3>Open at Camden Hawley Market</h3>
+        <p>Same hands, same dough, new home by the canal. Come and say <i>merhaba</i>.</p></li>
+    </ol>
+    <p class="name-note reveal"><b>Why "Dadash"?</b> <mark class="ph" title="Placeholder — to be confirmed with the owners">In Turkish, <i>dadaş</i> is a warm word for a brother, a mate, someone you can count on. That's how we want you to feel at our counter.</mark></p>
+  </section>
+
+  <!-- MENU + SLICER -->
+  <section id="menu" class="menu">
+    <div class="menu-head">
+      <p class="eyebrow reveal">The börek</p>
+      <h2 class="reveal">Pick a filling.<br /><em>We'll slice it.</em></h2>
+      <p class="reveal">Every börek is rolled, baked and cut to order. Choose yours and watch.</p>
+    </div>
+
+    <div class="slicer">
+      <div class="fillings" role="tablist" aria-label="Choose a filling">
+        <button role="tab" class="on" data-f="0"><span>🥩</span>Pulled beef brisket<small>Slow-cooked · best-seller</small></button>
+        <button role="tab" data-f="1"><span>🥬</span>Spinach &amp; cheese<small>Vegetarian</small></button>
+        <button role="tab" data-f="2"><span>🫑</span>Beef &amp; peppers<small>A little kick</small></button>
+        <button role="tab" data-f="3"><span>🧀</span>Cheese<small>Vegetarian · classic</small></button>
+        <button role="tab" data-f="4"><span>🥔</span>Potato<small>Vegan-friendly*</small></button>
+      </div>
+
+      <div class="board-stage">
+        <div class="cutting-board">
+          <div class="log" aria-hidden="true"></div>
+          <div class="knife" aria-hidden="true">🔪</div>
+        </div>
+        <button class="btn magnetic slice-btn">Slice it 🔪</button>
+        <p class="fill-desc" aria-live="polite"></p>
+      </div>
+
+      <div class="pairing">
+        <h3>Make it a box</h3>
+        <p class="pair-label">Sauce</p>
+        <div class="chips" data-group="sauce">
+          <button class="chip on">Tomato</button><button class="chip">Parmesan</button><button class="chip">No sauce, purist</button>
+        </div>
+        <p class="pair-label">Drink</p>
+        <div class="chips" data-group="drink">
+          <button class="chip on">Fresh lemonade</button><button class="chip">Hibiscus</button><button class="chip">Turkish coffee</button><button class="chip">Çay</button>
+        </div>
+        <p class="verdict" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="small-print">*Sample menu for this demo. Brisket, spinach &amp; cheese and the housemade sauces are confirmed; other fillings, dietary notes and prices to be confirmed with Dadash.</p>
+
+    <div class="photo-strip">
+      <figure class="reveal"><img src="img/sliced.webp" alt="Sliced börek filled with beef and red peppers on a wooden board" loading="lazy" /><figcaption>Sliced to order</figcaption></figure>
+      <figure class="reveal"><img src="img/tray.webp" alt="Golden börek on a baking tray, fresh from the oven" loading="lazy" /><figcaption>Fresh from the oven</figcaption></figure>
+      <figure class="reveal"><img src="img/cut.webp" alt="Börek being cut on a wooden board" loading="lazy" /><figcaption>Cut by hand</figcaption></figure>
+      <figure class="reveal"><img src="img/brush.webp" alt="Börek being brushed before baking" loading="lazy" /><figcaption>Brushed before baking</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- COUNTER -->
+  <section class="counter">
+    <div class="counter-head">
+      <p class="eyebrow reveal">Also on the counter</p>
+      <h2 class="reveal">Not <em>just</em> börek.</h2>
+    </div>
+    <div class="counter-track">
+      <article class="item tilt"><div class="item-art"><img src="img/cookies.webp" alt="A plate of homemade cookies" loading="lazy" /></div><h3>Cookies</h3><p>Chunky, chewy and baked in small batches. Dangerous next to coffee.</p></article>
+      <article class="item tilt"><div class="item-art"><img src="img/lemons.webp" alt="Freshly squeezed lemons by the shop window" loading="lazy" /></div><h3>Fresh lemonade</h3><p>We juice the lemons ourselves. You can usually hear it happening.</p></article>
+      <article class="item tilt"><div class="item-art emoji">🥯</div><h3>Açma sandwiches</h3><p>Soft Turkish açma bread, filled with smoked salmon, avocado or pastrami.</p></article>
+      <article class="item tilt"><div class="item-art emoji">🌺</div><h3>Hibiscus</h3><p>Homemade, deep red and properly refreshing.</p></article>
+      <article class="item tilt"><div class="item-art emoji">☕</div><h3>Coffee</h3><p>Because börek without something hot to sip is only half a breakfast.</p></article>
+      <article class="item tilt soon"><div class="item-art emoji">🍯</div><h3>Katmer <small>coming soon</small></h3><p>Paper-thin pastry, pistachio, cream. We're working on it.</p></article>
+    </div>
+  </section>
+
+  <!-- SARIYER EXPLAINER -->
+  <section id="sariyer" class="sariyer">
+    <div class="sariyer-photo reveal"><img src="img/sariyer.webp" alt="Close-up of Sarıyer börek, flaky layers filled with minced beef" loading="lazy" /></div>
+    <div class="sariyer-copy">
+      <p class="eyebrow reveal">Never had it?</p>
+      <h2 class="reveal">So what <em>is</em><br />Sarıyer böreği?</h2>
+      <p class="reveal">Sarıyer is a neighbourhood on the Bosphorus in Istanbul, famous for one thing above all:
+        a buttery börek made from dough stretched so thin it turns translucent, rolled into a long coil
+        around its filling and baked until it shatters when you bite it.</p>
+      <div class="say reveal">
+        <button class="say-btn magnetic" data-say="börek" data-phon="buh-REK">🔊 börek <small>buh-REK</small></button>
+        <button class="say-btn magnetic" data-say="Sarıyer" data-phon="SAH-ruh-yair">🔊 Sarıyer <small>SAH-ruh-yair</small></button>
+        <button class="say-btn magnetic" data-say="Afiyet olsun" data-phon="ah-fee-YET ol-soon">🔊 Afiyet olsun <small>"enjoy your meal"</small></button>
+      </div>
+      <ul class="facts">
+        <li class="reveal"><b>Flaky outside</b> Dozens of see-through layers, each one buttered.</li>
+        <li class="reveal"><b>Soft inside</b> The filling steams gently while the outside crisps.</li>
+        <li class="reveal"><b>Eaten any time</b> Breakfast, lunch, or "I was just passing".</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section id="find" class="find">
+    <div class="find-copy">
+      <p class="eyebrow reveal">Find us</p>
+      <h2 class="reveal">Follow the smell<br />of <em>butter.</em></h2>
+      <div class="info reveal">
+        <p class="info-h">Now open</p>
+        <p><b>Dadash · Camden Market</b><br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</p>
+        <p class="hours"><b>Hours</b> <mark class="ph" title="Placeholder — hours to be confirmed">Daily, 11:30 – 21:00</mark></p>
+        <p class="open-line"><i class="dot"></i><span class="open-text2">Checking the oven…</span></p>
+      </div>
+      <div class="find-ctas reveal">
+        <a class="btn magnetic" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=51.5421%2C-0.1447">Get directions ↗</a>
+        <a class="btn btn-ghost magnetic" target="_blank" rel="noopener" href="https://www.instagram.com/dadashlondon/">Message us on Instagram</a>
+      </div>
+      <p class="moved reveal">Looking for us at <s>268 Hackney Road</s>? We've moved — the dotted line shows the way.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <div id="map" role="img" aria-label="Map showing Dadash at Camden Market's Hawley Wharf, and the former shop on Hackney Road"></div>
+      <figure class="map-photo"><img src="img/camden.webp" alt="Onur walking through Camden Hawley Market in his apron" loading="lazy" /><figcaption>Onur, Camden</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM WALL -->
+  <section class="wall">
+    <div class="wall-head">
+      <p class="eyebrow reveal">From our Instagram</p>
+      <h2 class="reveal">Fresh out of <em>the feed.</em></h2>
+    </div>
+    <div class="wall-grid">
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/dough.webp" alt="Dough being stretched by hand" loading="lazy" /><span>Turkish börek, now in London</span></a>
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/spiral-full.webp" alt="A golden spiral börek on a wooden board" loading="lazy" /><span>The spiral</span></a>
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/camden.webp" alt="Onur at Camden Hawley Market" loading="lazy" /><span>We are open · Camden</span></a>
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/sliced.webp" alt="Sliced beef and pepper börek" loading="lazy" /><span>Sliced to order</span></a>
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/couple.webp" alt="Kubra and Onur" loading="lazy" /><span>A new chapter begins</span></a>
+      <a class="shot reveal" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener"><img src="img/tray.webp" alt="Börek on a baking tray" loading="lazy" /><span>This morning's batch</span></a>
+    </div>
+    <a class="btn magnetic wall-btn" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">Follow @dadashlondon ↗</a>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <svg class="cta-logo"><use href="#logo" /></svg>
+    <h2 class="split-on-view">Come say <em>merhaba.</em></h2>
+    <p>We'll be the two people behind the counter covered in flour. The börek will be warm.</p>
+    <div class="cta-row">
+      <a href="#find" class="btn btn-big magnetic">Find us in Camden</a>
+      <button class="btn btn-big btn-ghost magnetic crumb-btn">Take a bite 🥐</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>Dadash</b> · Fresh, handcrafted börek · Camden Market, London · <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">@dadashlondon</a></p>
+  <p class="disclaimer">Demo / concept page. Photos are low-resolution previews from @dadashlondon and belong to Dadash. Text with a dotted underline is placeholder copy awaiting Kubra and Onur's own words; menu, hours and prices to be confirmed.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="script.js"></script>
+</body>
+</html>
