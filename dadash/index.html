@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-<link rel="preload" as="image" href="img/spiral.webp" />
+<link rel="preload" as="image" href="img/hero-poster.webp" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -87,17 +87,17 @@
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="board"></div>
-      <div class="plate">
-        <img src="img/spiral.webp" alt="" class="hero-spiral" />
-      </div>
-      <svg class="ring" viewBox="0 0 300 300">
-        <defs><path id="ringp" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0" /></defs>
-        <text><textPath href="#ringp" textLength="820">FRESH · HANDCRAFTED · BÖREK · AFİYET OLSUN · FRESH · HANDCRAFTED · BÖREK · </textPath></text>
-      </svg>
-      <svg class="stamp"><use href="#logo" /></svg>
-      <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+    <div class="hero-visual">
+      <div class="reel-glow" aria-hidden="true"></div>
+      <figure class="reel">
+        <video class="reel-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp"
+               aria-label="Kubra and Onur stretching Sarıyer börek dough by hand at Dadash, Camden">
+          <source src="video/hero.mp4" type="video/mp4" />
+          <source src="video/hero.webm" type="video/webm" />
+        </video>
+        <a class="reel-link" href="https://www.instagram.com/reel/DZxZ0OkNmx6/" target="_blank" rel="noopener">Watch the full reel on Instagram ↗</a>
+      </figure>
+      <svg class="stamp" aria-hidden="true"><use href="#logo" /></svg>
     </div>
     <a href="#stretch" class="scroll-cue" aria-label="Scroll down"><span></span></a>
   </section>

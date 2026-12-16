@@ -113,23 +113,22 @@ body.menu-open .nav nav, body.menu-open .nav-ig { opacity: 0; pointer-events: no
 .split .char { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; transition: transform 1s var(--ease), opacity .6s; transition-delay: calc(var(--i) * 28ms); }
 .split.in .char { transform: none; opacity: 1; }
 
-.hero-visual { position: relative; height: min(72vh, 620px); display: grid; place-items: center; }
-.board { position: absolute; width: 86%; aspect-ratio: 1.05; border-radius: 44% 56% 50% 50% / 52% 46% 54% 48%; background: repeating-linear-gradient(96deg, #b9793a 0 14px, #c58543 14px 30px, #b06f33 30px 41px); box-shadow: 0 40px 70px -30px rgba(27,22,19,.6), inset 0 0 60px rgba(60,30,5,.35); animation: morph 14s ease-in-out infinite; }
-@keyframes morph { 50% { border-radius: 54% 46% 44% 56% / 46% 56% 44% 54%; } }
-.plate { position: relative; width: min(64%, 400px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 50px -18px rgba(27,22,19,.7), 0 0 0 10px rgba(251,244,232,.25); z-index: 2; }
-.hero-spiral { width: 100%; height: 100%; object-fit: cover; scale: 1.18; rotate: var(--rot, 0deg); will-change: rotate; }
-.ring { position: absolute; width: min(88%, 540px); z-index: 3; animation: spin 28s linear infinite; pointer-events: none; }
-.ring text { font-family: var(--display); font-size: 15px; fill: var(--cream-2); letter-spacing: 1px; }
+.hero-visual { position: relative; height: min(76vh, 660px); display: grid; place-items: center; }
+.reel-glow { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--gold) 0%, transparent 68%); opacity: .55; filter: blur(30px); animation: morph 14s ease-in-out infinite; }
+.reel { position: relative; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink); rotate: 2.5deg; z-index: 2;
+  box-shadow: 0 40px 70px -28px rgba(27,22,19,.75), 0 0 0 8px var(--cream-2), 0 0 0 10px var(--ink); transition: rotate .6s var(--ease), scale .6s var(--ease); }
+.reel:hover { rotate: 0deg; scale: 1.02; }
+.reel-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-link { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; font-weight: 700; font-size: .78rem; padding: .55rem .8rem; border-radius: 99px; background: rgba(251,244,232,.92); color: var(--ink); text-decoration: none; opacity: 0; translate: 0 8px; transition: opacity .35s, translate .35s var(--ease); }
+.reel:hover .reel-link, .reel:focus-within .reel-link { opacity: 1; translate: 0 0; }
+@media (hover: none) { .reel-link { opacity: 1; translate: 0 0; } }
 @keyframes spin { to { rotate: 360deg; } }
-.stamp { position: absolute; right: 2%; top: 4%; width: clamp(90px, 11vw, 140px); aspect-ratio: 1; z-index: 4; rotate: 12deg; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(27,22,19,.35)); }
+.stamp { position: absolute; right: -2%; top: 2%; width: clamp(90px, 11vw, 140px); aspect-ratio: 1; z-index: 4; rotate: 12deg; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(27,22,19,.35)); }
 @keyframes bob { 50% { translate: 0 -12px; rotate: 6deg; } }
-.steam { position: absolute; top: 6%; width: 12px; height: 80px; border-radius: 12px; background: linear-gradient(transparent, rgba(251,244,232,.9)); filter: blur(3px); z-index: 3; animation: steam 3s ease-in-out infinite; }
-.s1 { left: 40%; } .s2 { left: 50%; animation-delay: .7s; } .s3 { left: 60%; animation-delay: 1.3s; }
-@keyframes steam { 0% { translate: 0 40px; opacity: 0; scale: 1 .6; } 50% { opacity: .9; } 100% { translate: 10px -40px; opacity: 0; scale: 1.6 1.3; } }
 .scroll-cue { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; width: 28px; height: 46px; border: 2px solid var(--ink); border-radius: 20px; z-index: 3; }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; translate: -50% 0; background: var(--ink); border-radius: 2px; animation: cue 1.8s var(--ease) infinite; }
 @keyframes cue { 0% { opacity: 0; top: 6px; } 40% { opacity: 1; } 100% { opacity: 0; top: 26px; } }
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 6.5rem; } .hero-visual { height: 380px; order: -1; } }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 6.5rem; } .hero-visual { height: 460px; order: -1; } }
 
 /* marquee */
 .marquee { background: var(--wine); color: var(--cream); overflow: hidden; padding: 1rem 0; rotate: -2deg; margin: -1rem -2vw 0; position: relative; z-index: 3; }

@@ -1,5 +1,7 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reel = document.querySelector(".reel-video");
+  if (reel && reduce) { reel.removeAttribute("autoplay"); reel.pause(); }
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -86,7 +88,6 @@
   /* ---------- scroll-driven effects ---------- */
   const bar = $(".sp-fg");
   const nav = $(".nav");
-  const heroSpiral = $(".hero-spiral");
   const stretch = $(".stretch");
   const sticky = $(".stretch-sticky");
   const steps = $$(".stretch-steps li");
@@ -99,7 +100,6 @@
     bar.style.strokeDashoffset = 1 - (max ? y / max : 0);
     nav.classList.toggle("hide", y > lastY && y > 400);
     lastY = y;
-    if (!reduce) heroSpiral.style.setProperty("--rot", `${y * 0.12}deg`);
 
     const r = stretch.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
