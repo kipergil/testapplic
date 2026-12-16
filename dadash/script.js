@@ -150,67 +150,38 @@
     });
   }
 
-  /* ---------- slicer + box builder ---------- */
-  const FILLINGS = [
-    { name: "Pulled beef brisket", color: "#6b3a22", desc: "Slow-cooked brisket, pulled by hand, rolled in see-through layers. The one people come back for." },
-    { name: "Spinach & cheese", color: "#4d7a3a", desc: "Fresh spinach and salty white cheese. The classic. Vegetarians, this one's yours." },
-    { name: "Beef & peppers", color: "#b3331f", desc: "Beef with sweet red peppers — the one in the photo below, sliced and still steaming." },
-    { name: "Cheese", color: "#f0e2b0", desc: "Just cheese, just butter, just pastry. Don't overthink it." },
-    { name: "Potato", color: "#d9b64f", desc: "Soft spiced potato in crisp layers. Simple, golden, very hard to share." },
-  ];
-  const log = $(".log");
-  const knife = $(".knife");
-  const fillDesc = $(".fill-desc");
-  const verdict = $(".verdict");
-  let filling = 0, slicing = false;
-  log.innerHTML = Array.from({ length: 6 }, (_, i) => `<span class="piece" style="--i:${i}"></span>`).join("");
-
-  function setFilling(i) {
-    filling = i;
-    $$(".fillings button").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
-    log.classList.remove("cut");
-    $$(".piece", log).forEach((p) => p.style.setProperty("--fill", FILLINGS[i].color));
-    fillDesc.textContent = FILLINGS[i].desc;
-    $(".slice-btn").textContent = "Slice it 🔪";
-    updateVerdict();
+  /* ---------- build your box: börek + sauce + drink as tags ---------- */
+  const choice = {};
+  const slots = ["filling", "sauce", "drink"];
+  const ticket = { desc: $(".ticket-desc"), verdict: $(".verdict") };
+  function pickChip(group, chip, animate) {
+    $$(".chip", group).forEach((c) => { const on = c === chip; c.classList.toggle("on", on); c.setAttribute("aria-checked", on); });
+    const slot = group.dataset.group;
+    choice[slot] = { name: chip.textContent.replace(chip.querySelector(".tg")?.textContent || "", "").replace(chip.querySelector(".ci").textContent, "").trim(), icon: chip.dataset.icon, desc: chip.dataset.desc };
+    const ti = $(`.ti[data-slot="${slot}"]`);
+    ti.textContent = choice[slot].icon;
+    $(`[data-name="${slot}"]`).textContent = choice[slot].name;
+    if (animate && !reduce) { ti.classList.remove("pop"); void ti.offsetWidth; ti.classList.add("pop"); }
+    renderBox();
   }
-  function slice() {
-    if (slicing) return;
-    if (log.classList.contains("cut")) { log.classList.remove("cut"); $(".slice-btn").textContent = "Slice it 🔪"; return; }
-    slicing = true;
-    knife.classList.remove("go"); void knife.offsetWidth; knife.classList.add("go");
-    setTimeout(() => {
-      log.classList.add("cut");
-      $(".slice-btn").textContent = "Roll a fresh one ↺";
-      slicing = false;
-    }, reduce ? 0 : 650);
-  }
-  $$(".fillings button").forEach((b, i) => b.addEventListener("click", () => setFilling(i)));
-  $(".slice-btn").addEventListener("click", slice);
-  $(".cutting-board").addEventListener("click", slice);
-
-  $$(".chips").forEach((group) => {
-    $$(".chip", group).forEach((chip) => chip.addEventListener("click", () => {
-      $$(".chip", group).forEach((c) => c.classList.remove("on"));
-      chip.classList.add("on");
-      updateVerdict();
-    }));
-  });
-  function updateVerdict() {
-    const sauce = $('[data-group="sauce"] .on').textContent;
-    const drink = $('[data-group="drink"] .on').textContent;
-    const f = FILLINGS[filling].name;
+  function renderBox() {
+    if (!slots.every((s) => choice[s])) return;
+    ticket.desc.textContent = choice.filling.desc;
+    const f = choice.filling.name, sauce = choice.sauce.name, drink = choice.drink.name;
     let line;
     if (sauce.startsWith("No sauce")) line = "No sauce? A purist. Onur nods with quiet respect.";
     else if (drink === "Çay") line = "Börek and çay. You've clearly done this before. Kubra approves.";
     else if (drink === "Turkish coffee") line = "Strong coffee, flaky pastry. That's breakfast and lunch sorted.";
-    else if (f === "Pulled beef brisket" && sauce === "Tomato") line = "The house favourite. This box doesn't make it to the canal.";
+    else if (f === "Pulled beef brisket" && sauce === "Tomato") line = "The house favourite. This box won't make it to the canal.";
     else if (f === "Spinach & cheese" && sauce === "Parmesan") line = "Cheese on cheese. We see you, and we support you.";
     else if (drink === "Hibiscus") line = "Buttery pastry, sharp hibiscus. A very good idea.";
     else line = "Solid choice. Extra napkins recommended.";
-    verdict.innerHTML = `<b>${f}</b> + ${sauce.toLowerCase()} + ${drink.toLowerCase()}.<br>${line}`;
+    ticket.verdict.textContent = line;
   }
-  setFilling(0);
+  $$(".chips").forEach((group) => {
+    $$(".chip", group).forEach((chip) => chip.addEventListener("click", () => pickChip(group, chip, true)));
+    pickChip(group, $(".chip.on", group), false);
+  });
 
   /* ---------- counter: drag to scroll ---------- */
   const trackEl = $(".counter-track");
@@ -219,17 +190,42 @@
   window.addEventListener("pointermove", (e) => { if (down) trackEl.scrollLeft = startL - (e.clientX - startX); });
   window.addEventListener("pointerup", () => { down = false; trackEl.classList.remove("drag"); });
 
-  /* ---------- pronunciation ---------- */
-  $$(".say-btn").forEach((btn) => btn.addEventListener("click", () => {
-    btn.classList.remove("playing"); void btn.offsetWidth; btn.classList.add("playing");
-    setTimeout(() => btn.classList.remove("playing"), 900);
+  /* ---------- pronunciation: recorded clips, speech synthesis as fallback ---------- */
+  const clips = new Map();
+  let current = null;
+  function speakFallback(text, btn) {
     if (!("speechSynthesis" in window)) return;
-    const u = new SpeechSynthesisUtterance(btn.dataset.say);
-    const tr = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("tr"));
-    if (tr) { u.voice = tr; u.lang = "tr-TR"; } else { u.text = btn.dataset.phon.replace(/-/g, " "); u.lang = "en-GB"; }
-    u.rate = 0.85;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }));
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = speechSynthesis.getVoices();
+    const tr = voices.find((v) => v.lang.toLowerCase().startsWith("tr"));
+    u.lang = "tr-TR"; if (tr) u.voice = tr;
+    u.rate = 0.8;
+    u.onend = u.onerror = () => btn.classList.remove("playing");
+    btn.classList.add("playing");
+    speechSynthesis.cancel();
+    setTimeout(() => speechSynthesis.speak(u), 60);
+  }
+  function stopAll() {
+    clips.forEach((a) => { a.pause(); a.currentTime = 0; });
+    $$(".say-btn.playing").forEach((b) => b.classList.remove("playing"));
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+  function getClip(src) {
+    if (!clips.has(src)) { const a = new Audio(src); a.preload = "auto"; clips.set(src, a); }
+    return clips.get(src);
+  }
+  $$(".say-btn").forEach((btn) => {
+    getClip(btn.dataset.audio);           // start loading early so the first tap is instant
+    btn.addEventListener("click", () => {
+      const wasPlaying = btn.classList.contains("playing");
+      stopAll();
+      if (wasPlaying) return;
+      const audio = getClip(btn.dataset.audio);
+      btn.classList.add("playing");
+      audio.onended = () => btn.classList.remove("playing");
+      audio.play().catch(() => { btn.classList.remove("playing"); speakFallback(btn.dataset.say, btn); });
+    });
+  });
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
   /* ---------- map ---------- */
@@ -257,23 +253,22 @@
   }
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { initMap(); o.disconnect(); } }, { rootMargin: "300px" }).observe(mapEl);
 
-  /* ---------- crumbs ---------- */
-  $(".crumb-btn").addEventListener("click", (e) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const ox = r.left + r.width / 2, oy = r.top;
-    for (let i = 0; i < 40; i++) {
-      const b = document.createElement("div");
-      b.className = "crumb";
-      document.body.append(b);
-      let x = ox, y = oy, vx = (Math.random() - 0.5) * 18, vy = -8 - Math.random() * 14, rot = Math.random() * 360;
-      const vr = (Math.random() - 0.5) * 30, s = 0.5 + Math.random() * 1.2;
-      const step = () => {
-        vy += 0.55; x += vx; y += vy; rot += vr; vx *= 0.99;
-        b.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${s})`;
-        if (y < innerHeight + 40) requestAnimationFrame(step); else b.remove();
-      };
-      requestAnimationFrame(step);
-    }
+  /* ---------- hamburger menu ---------- */
+  const burger = $(".burger");
+  const siteMenu = $("#site-menu");
+  $$(".menu-links a").forEach((a, i) => a.style.setProperty("--n", i));
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    siteMenu.setAttribute("aria-hidden", !open);
+    if (open) nav.classList.remove("hide");
+  }
+  burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  $$("a", siteMenu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); burger.focus(); }
   });
+  siteMenu.addEventListener("click", (e) => { if (e.target === siteMenu || e.target.classList.contains("site-menu-inner")) setMenu(false); });
+
 })();

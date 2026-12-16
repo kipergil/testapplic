@@ -37,15 +37,39 @@
 
 <header class="nav">
   <a href="#top" class="brand"><svg><use href="#logo" /></svg><span>Dadash</span></a>
-  <nav>
-    <a href="#stretch">The Stretch</a>
-    <a href="#story">Our Story</a>
-    <a href="#menu">Börek</a>
+  <nav aria-label="Quick links">
+    <a href="#story">About us</a>
+    <a href="#menu">Menu</a>
     <a href="#sariyer">Sarıyer?</a>
-    <a href="#find">Find Us</a>
+    <a href="#find">Contact</a>
   </nav>
-  <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener" class="btn btn-small magnetic">@dadashlondon</a>
+  <div class="nav-end">
+    <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener" class="btn btn-small magnetic nav-ig">@dadashlondon</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </div>
 </header>
+
+<div class="site-menu" id="site-menu" aria-hidden="true">
+  <div class="site-menu-inner">
+    <ul class="menu-links">
+      <li><a href="#top"><i>01</i>Home</a></li>
+      <li><a href="#stretch"><i>02</i>How we make it</a></li>
+      <li><a href="#story"><i>03</i>About us</a></li>
+      <li><a href="#menu"><i>04</i>Menu</a></li>
+      <li><a href="#counter"><i>05</i>On the counter</a></li>
+      <li><a href="#sariyer"><i>06</i>What's Sarıyer?</a></li>
+      <li><a href="#find"><i>07</i>Contact &amp; map</a></li>
+      <li><a href="#wall"><i>08</i>Instagram</a></li>
+    </ul>
+    <aside class="menu-card">
+      <svg class="menu-logo"><use href="#logo" /></svg>
+      <p class="menu-card-h">Visit us</p>
+      <address>Dadash · Camden Market<br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</address>
+      <p class="menu-card-h">Say hi</p>
+      <a class="menu-ig" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">@dadashlondon ↗</a>
+    </aside>
+  </div>
+</div>
 
 <main id="top">
 
@@ -148,49 +172,56 @@
         <h3>Open at Camden Hawley Market</h3>
         <p>Same hands, same dough, new home by the canal. Come and say <i>merhaba</i>.</p></li>
     </ol>
-    <p class="name-note reveal"><b>Why "Dadash"?</b> <mark class="ph" title="Placeholder — to be confirmed with the owners">In Turkish, <i>dadaş</i> is a warm word for a brother, a mate, someone you can count on. That's how we want you to feel at our counter.</mark></p>
+    <p class="name-note reveal"><b>Why "Dadash"?</b> <button class="say-btn mini" data-audio="audio/dadash.mp3" data-say="Dadaş" aria-label="Hear how to say Dadash"><span class="spk">🔊</span> dah-DAHSH</button> <mark class="ph" title="Placeholder — to be confirmed with the owners">In Turkish, <i>dadaş</i> is a warm word for a brother, a mate, someone you can count on. That's how we want you to feel at our counter.</mark></p>
   </section>
 
-  <!-- MENU + SLICER -->
+  <!-- MENU: build your box -->
   <section id="menu" class="menu">
     <div class="menu-head">
-      <p class="eyebrow reveal">The börek</p>
-      <h2 class="reveal">Pick a filling.<br /><em>We'll slice it.</em></h2>
-      <p class="reveal">Every börek is rolled, baked and cut to order. Choose yours and watch.</p>
+      <p class="eyebrow reveal">The menu</p>
+      <h2 class="reveal">Build your box.<br /><em>Tag by tag.</em></h2>
+      <p class="reveal">Pick a börek, add a sauce, choose a drink. Everything's made fresh, and your box fills up as you go.</p>
     </div>
 
-    <div class="slicer">
-      <div class="fillings" role="tablist" aria-label="Choose a filling">
-        <button role="tab" class="on" data-f="0"><span>🥩</span>Pulled beef brisket<small>Slow-cooked · best-seller</small></button>
-        <button role="tab" data-f="1"><span>🥬</span>Spinach &amp; cheese<small>Vegetarian</small></button>
-        <button role="tab" data-f="2"><span>🫑</span>Beef &amp; peppers<small>A little kick</small></button>
-        <button role="tab" data-f="3"><span>🧀</span>Cheese<small>Vegetarian · classic</small></button>
-        <button role="tab" data-f="4"><span>🥔</span>Potato<small>Vegan-friendly*</small></button>
+    <div class="builder">
+      <div class="build-controls">
+        <p class="pair-label">1 · Pick your börek</p>
+        <div class="chips" data-group="filling" role="radiogroup" aria-label="Börek filling">
+          <button class="chip on" role="radio" aria-checked="true" data-icon="🥩" data-desc="Slow-cooked brisket, pulled by hand and rolled in see-through layers. The one people come back for."><span class="ci">🥩</span>Pulled beef brisket<small class="tg">best-seller</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🥬" data-desc="Fresh spinach and salty white cheese. The classic. Vegetarians, this one's yours."><span class="ci">🥬</span>Spinach &amp; cheese<small class="tg">vegetarian</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🫑" data-desc="Beef with sweet red peppers, sliced and still steaming."><span class="ci">🫑</span>Beef &amp; peppers<small class="tg">a little kick</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🧀" data-desc="Just cheese, just butter, just pastry. Don't overthink it."><span class="ci">🧀</span>Cheese<small class="tg">vegetarian</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🥔" data-desc="Soft spiced potato in crisp layers. Simple, golden, very hard to share."><span class="ci">🥔</span>Potato<small class="tg">vegan-friendly*</small></button>
+        </div>
+
+        <p class="pair-label">2 · Add a sauce</p>
+        <div class="chips" data-group="sauce" role="radiogroup" aria-label="Sauce">
+          <button class="chip on" role="radio" aria-checked="true" data-icon="🍅"><span class="ci">🍅</span>Tomato<small class="tg">housemade</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🥣"><span class="ci">🥣</span>Parmesan<small class="tg">housemade</small></button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🚫"><span class="ci">🚫</span>No sauce, purist</button>
+        </div>
+
+        <p class="pair-label">3 · Pick a drink</p>
+        <div class="chips" data-group="drink" role="radiogroup" aria-label="Drink">
+          <button class="chip on" role="radio" aria-checked="true" data-icon="🍋"><span class="ci">🍋</span>Fresh lemonade</button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🌺"><span class="ci">🌺</span>Hibiscus</button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="☕"><span class="ci">☕</span>Turkish coffee</button>
+          <button class="chip" role="radio" aria-checked="false" data-icon="🫖"><span class="ci">🫖</span>Çay</button>
+        </div>
       </div>
 
-      <div class="board-stage">
-        <div class="cutting-board">
-          <div class="log" aria-hidden="true"></div>
-          <div class="knife" aria-hidden="true">🔪</div>
-        </div>
-        <button class="btn magnetic slice-btn">Slice it 🔪</button>
-        <p class="fill-desc" aria-live="polite"></p>
-      </div>
-
-      <div class="pairing">
-        <h3>Make it a box</h3>
-        <p class="pair-label">Sauce</p>
-        <div class="chips" data-group="sauce">
-          <button class="chip on">Tomato</button><button class="chip">Parmesan</button><button class="chip">No sauce, purist</button>
-        </div>
-        <p class="pair-label">Drink</p>
-        <div class="chips" data-group="drink">
-          <button class="chip on">Fresh lemonade</button><button class="chip">Hibiscus</button><button class="chip">Turkish coffee</button><button class="chip">Çay</button>
-        </div>
-        <p class="verdict" aria-live="polite"></p>
-      </div>
+      <aside class="ticket" aria-live="polite">
+        <div class="ticket-head"><svg><use href="#logo" /></svg><span>Your box</span></div>
+        <ul class="ticket-rows">
+          <li><span class="ti" data-slot="filling">🥩</span><div><small>Börek</small><b data-name="filling"></b></div></li>
+          <li><span class="ti" data-slot="sauce">🍅</span><div><small>Sauce</small><b data-name="sauce"></b></div></li>
+          <li><span class="ti" data-slot="drink">🍋</span><div><small>Drink</small><b data-name="drink"></b></div></li>
+        </ul>
+        <p class="ticket-desc"></p>
+        <p class="verdict"></p>
+      </aside>
     </div>
-    <p class="small-print">*Sample menu for this demo. Brisket, spinach &amp; cheese and the housemade sauces are confirmed; other fillings, dietary notes and prices to be confirmed with Dadash.</p>
+    <p class="small-print">*Sample menu: brisket, spinach &amp; cheese and the housemade sauces are confirmed; other fillings, dietary notes and prices to be confirmed with Dadash.</p>
 
     <div class="photo-strip">
       <figure class="reveal"><img src="img/sliced.webp" alt="Sliced börek filled with beef and red peppers on a wooden board" loading="lazy" /><figcaption>Sliced to order</figcaption></figure>
@@ -201,18 +232,18 @@
   </section>
 
   <!-- COUNTER -->
-  <section class="counter">
+  <section id="counter" class="counter">
     <div class="counter-head">
       <p class="eyebrow reveal">Also on the counter</p>
       <h2 class="reveal">Not <em>just</em> börek.</h2>
     </div>
     <div class="counter-track">
-      <article class="item tilt"><div class="item-art"><img src="img/cookies.webp" alt="A plate of homemade cookies" loading="lazy" /></div><h3>Cookies</h3><p>Chunky, chewy and baked in small batches. Dangerous next to coffee.</p></article>
-      <article class="item tilt"><div class="item-art"><img src="img/lemons.webp" alt="Freshly squeezed lemons by the shop window" loading="lazy" /></div><h3>Fresh lemonade</h3><p>We juice the lemons ourselves. You can usually hear it happening.</p></article>
-      <article class="item tilt"><div class="item-art emoji">🥯</div><h3>Açma sandwiches</h3><p>Soft Turkish açma bread, filled with smoked salmon, avocado or pastrami.</p></article>
-      <article class="item tilt"><div class="item-art emoji">🌺</div><h3>Hibiscus</h3><p>Homemade, deep red and properly refreshing.</p></article>
-      <article class="item tilt"><div class="item-art emoji">☕</div><h3>Coffee</h3><p>Because börek without something hot to sip is only half a breakfast.</p></article>
-      <article class="item tilt soon"><div class="item-art emoji">🍯</div><h3>Katmer <small>coming soon</small></h3><p>Paper-thin pastry, pistachio, cream. We're working on it.</p></article>
+      <article class="item tilt"><div class="item-art" aria-hidden="true">🍪</div><h3>Cookies</h3><p>Chunky, chewy and baked in small batches. Dangerous next to coffee.</p></article>
+      <article class="item tilt"><div class="item-art" aria-hidden="true">🍋</div><h3>Fresh lemonade</h3><p>We juice the lemons ourselves. You can usually hear it happening.</p></article>
+      <article class="item tilt"><div class="item-art" aria-hidden="true">🥯</div><h3>Açma sandwiches</h3><p>Soft Turkish açma bread, filled with smoked salmon, avocado or pastrami.</p></article>
+      <article class="item tilt"><div class="item-art" aria-hidden="true">🌺</div><h3>Hibiscus</h3><p>Homemade, deep red and properly refreshing.</p></article>
+      <article class="item tilt"><div class="item-art" aria-hidden="true">☕</div><h3>Coffee</h3><p>Because börek without something hot to sip is only half a breakfast.</p></article>
+      <article class="item tilt soon"><div class="item-art" aria-hidden="true">🍯</div><h3>Katmer <small>coming soon</small></h3><p>Paper-thin pastry, pistachio, cream. We're working on it.</p></article>
     </div>
   </section>
 
@@ -225,10 +256,12 @@
       <p class="reveal">Sarıyer is a neighbourhood on the Bosphorus in Istanbul, famous for one thing above all:
         a buttery börek made from dough stretched so thin it turns translucent, rolled into a long coil
         around its filling and baked until it shatters when you bite it.</p>
+      <p class="say-label reveal">Say it like us — tap to listen</p>
       <div class="say reveal">
-        <button class="say-btn magnetic" data-say="börek" data-phon="buh-REK">🔊 börek <small>buh-REK</small></button>
-        <button class="say-btn magnetic" data-say="Sarıyer" data-phon="SAH-ruh-yair">🔊 Sarıyer <small>SAH-ruh-yair</small></button>
-        <button class="say-btn magnetic" data-say="Afiyet olsun" data-phon="ah-fee-YET ol-soon">🔊 Afiyet olsun <small>"enjoy your meal"</small></button>
+        <button class="say-btn magnetic" data-audio="audio/dadash.mp3" data-say="Dadaş" aria-label="Hear how to say Dadash"><span class="spk">🔊</span> Dadash <small>dah-DAHSH</small></button>
+        <button class="say-btn magnetic" data-audio="audio/borek.mp3" data-say="börek" aria-label="Hear how to say börek"><span class="spk">🔊</span> börek <small>buh-REK</small></button>
+        <button class="say-btn magnetic" data-audio="audio/sariyer.mp3" data-say="Sarıyer" aria-label="Hear how to say Sarıyer"><span class="spk">🔊</span> Sarıyer <small>SAH-ruh-yair</small></button>
+        <button class="say-btn magnetic" data-audio="audio/afiyet.mp3" data-say="Afiyet olsun" aria-label="Hear how to say Afiyet olsun"><span class="spk">🔊</span> Afiyet olsun <small>"enjoy your meal"</small></button>
       </div>
       <ul class="facts">
         <li class="reveal"><b>Flaky outside</b> Dozens of see-through layers, each one buttered.</li>
@@ -262,7 +295,7 @@
   </section>
 
   <!-- INSTAGRAM WALL -->
-  <section class="wall">
+  <section id="wall" class="wall">
     <div class="wall-head">
       <p class="eyebrow reveal">From our Instagram</p>
       <h2 class="reveal">Fresh out of <em>the feed.</em></h2>
@@ -285,14 +318,42 @@
     <p>We'll be the two people behind the counter covered in flour. The börek will be warm.</p>
     <div class="cta-row">
       <a href="#find" class="btn btn-big magnetic">Find us in Camden</a>
-      <button class="btn btn-big btn-ghost magnetic crumb-btn">Take a bite 🥐</button>
+      <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener" class="btn btn-big btn-ghost magnetic">@dadashlondon ↗</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p><b>Dadash</b> · Fresh, handcrafted börek · Camden Market, London · <a href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">@dadashlondon</a></p>
-  <p class="disclaimer">Demo / concept page. Photos are low-resolution previews from @dadashlondon and belong to Dadash. Text with a dotted underline is placeholder copy awaiting Kubra and Onur's own words; menu, hours and prices to be confirmed.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <svg class="foot-logo"><use href="#logo" /></svg>
+      <p>Fresh, handcrafted börek, stretched by hand every morning by Kubra and Onur.</p>
+    </div>
+    <div>
+      <h4 class="foot-h">Visit us</h4>
+      <address>Dadash · Camden Market<br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</address>
+      <p class="foot-hours">Open daily · <mark class="ph" title="Placeholder — hours to be confirmed">11:30 – 21:00</mark></p>
+      <a class="foot-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=51.5421%2C-0.1447">Get directions ↗</a>
+    </div>
+    <div>
+      <h4 class="foot-h">Explore</h4>
+      <ul class="foot-links">
+        <li><a href="#story">About us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#sariyer">What's Sarıyer?</a></li>
+        <li><a href="#find">Contact &amp; map</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="foot-h">Follow</h4>
+      <a class="foot-link" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">@dadashlondon ↗</a>
+      <p class="foot-note">Say hi, send us a message, or see what came out of the oven today.</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Dadash London</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
