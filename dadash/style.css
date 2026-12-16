@@ -118,13 +118,25 @@ body.menu-open .nav nav, body.menu-open .nav-ig { opacity: 0; pointer-events: no
 .reel { position: relative; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink); rotate: 2.5deg; z-index: 2;
   box-shadow: 0 40px 70px -28px rgba(27,22,19,.75), 0 0 0 8px var(--cream-2), 0 0 0 10px var(--ink); transition: rotate .6s var(--ease), scale .6s var(--ease); }
 .reel:hover { rotate: 0deg; scale: 1.02; }
+.reel-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.reel-track::-webkit-scrollbar { display: none; }
+.reel-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .reel-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-dots { position: absolute; top: 24px; left: 50%; translate: -50% 0; display: flex; gap: 8px; z-index: 3; padding: 7px 10px; border-radius: 99px; background: rgba(27,22,19,.45); backdrop-filter: blur(4px); }
+.reel-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: rgba(251,244,232,.55); cursor: pointer; transition: width .3s var(--ease), background .3s; }
+.reel-dots button.on { width: 24px; background: var(--cream-2); }
+.reel-nav { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(251,244,232,.9); color: var(--ink); font-size: 1.5rem; line-height: 1; padding: 0 0 3px; cursor: pointer; z-index: 3; box-shadow: 0 4px 12px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s; }
+.reel-nav.prev { left: 10px; } .reel-nav.next { right: 10px; }
+.reel:hover .reel-nav, .reel:focus-within .reel-nav { opacity: 1; }
+.reel-nav[disabled] { display: none; }
+@media (hover: none) { .reel-nav { display: none; } }
 .reel-link { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; font-weight: 700; font-size: .78rem; padding: .55rem .8rem; border-radius: 99px; background: rgba(251,244,232,.92); color: var(--ink); text-decoration: none; opacity: 0; translate: 0 8px; transition: opacity .35s, translate .35s var(--ease); }
 .reel-toggle { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(251,244,232,.92); color: var(--ink); cursor: pointer; display: grid; place-items: center; z-index: 3; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 .reel-toggle .ic-pause { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; box-sizing: border-box; }
 .reel-toggle .ic-play { display: none; border-left: 13px solid currentColor; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
 .reel-toggle.paused .ic-pause { display: none; } .reel-toggle.paused .ic-play { display: block; }
 .reel-toggle.paused { width: 64px; height: 64px; top: 50%; left: 50%; translate: -50% -50%; }
+.reel-toggle { top: 20px; }
 .reel:hover .reel-link, .reel:focus-within .reel-link { opacity: 1; translate: 0 0; }
 @media (hover: none) { .reel-link { opacity: 1; translate: 0 0; } }
 @keyframes spin { to { rotate: 360deg; } }
@@ -360,3 +372,8 @@ body.menu-open .nav nav, body.menu-open .nav-ig { opacity: 0; pointer-events: no
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: min(8.1vw, 3.4rem); }
 }
+
+/* ---- Open in Maps links ---- */
+.maps-link { display: inline-flex; width: fit-content; align-self: flex-start; justify-self: start; align-items: center; gap: .4rem; margin-top: .5rem; font-weight: 700; font-size: .85rem; color: inherit; text-decoration: none; padding: .3rem .75rem .3rem .55rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .25s, color .25s; }
+.maps-link svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.maps-link:hover, .maps-link:focus-visible { background: var(--gold); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--gold); }

@@ -1,22 +1,46 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* hero reel: always try to autoplay (muted), retry on first interaction, and offer a play/pause toggle */
-  const reel = document.querySelector(".reel-video");
-  const reelBtn = document.querySelector(".reel-toggle");
-  if (reel) {
-    reel.muted = true; reel.defaultMuted = true; reel.playsInline = true;
-    const sync = () => { if (reelBtn) { reelBtn.classList.toggle("paused", reel.paused); reelBtn.setAttribute("aria-label", reel.paused ? "Play video" : "Pause video"); } };
-    const tryPlay = () => { const p = reel.play(); if (p && p.catch) p.catch(sync); };
-    reel.addEventListener("play", sync); reel.addEventListener("pause", sync);
-    tryPlay();
+  /* hero reel carousel: swipe / arrows / dots; only the visible video plays, muted */
+  const track = document.querySelector(".reel-track");
+  if (track) {
+    const slides = [...track.children];
+    const vids = slides.map(s => s.querySelector("video"));
+    const dots = [...document.querySelectorAll(".reel-dots button")];
+    const prev = document.querySelector(".reel-nav.prev");
+    const next = document.querySelector(".reel-nav.next");
+    const btn = document.querySelector(".reel-toggle");
+    const link = document.querySelector(".reel-link");
+    const links = ["https://www.instagram.com/reel/DZxZ0OkNmx6/", "https://www.instagram.com/reel/Dg7w24OIvca/"];
+    let idx = 0;
+    vids.forEach(v => { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+    const cur = () => vids[idx];
+    const sync = () => { const v = cur(); btn.classList.toggle("paused", v.paused); btn.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); };
+    const tryPlay = () => { const v = cur(); if (v.dataset.userPaused) return; const p = v.play(); if (p && p.catch) p.catch(sync); };
+    vids.forEach(v => { v.addEventListener("play", sync); v.addEventListener("pause", sync); });
+    function setActive(i) {
+      if (i === idx && !vids[i].paused) return;
+      idx = i;
+      vids.forEach((v, n) => { if (n !== i) { v.pause(); } });
+      dots.forEach((d, n) => { d.classList.toggle("on", n === i); d.setAttribute("aria-selected", n === i); });
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      link.href = links[i];
+      tryPlay(); sync();
+    }
+    const goTo = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    let t;
+    track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => setActive(Math.round(track.scrollLeft / track.clientWidth)), 90); }, { passive: true });
+    dots.forEach((d, n) => d.addEventListener("click", () => goTo(n)));
+    prev.addEventListener("click", () => goTo(idx - 1));
+    next.addEventListener("click", () => goTo(idx + 1));
+    track.addEventListener("keydown", e => { if (e.key === "ArrowRight") goTo(idx + 1); if (e.key === "ArrowLeft") goTo(idx - 1); });
+    btn.addEventListener("click", () => { const v = cur(); if (v.paused) { delete v.dataset.userPaused; tryPlay(); } else { v.dataset.userPaused = "1"; v.pause(); } });
     ["pointerdown", "touchstart", "keydown", "scroll", "click"].forEach(ev =>
-      window.addEventListener(ev, () => { if (reel.paused && !reel.dataset.userPaused) tryPlay(); }, { once: true, passive: true }));
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && reel.paused && !reel.dataset.userPaused) tryPlay(); });
-    if (reelBtn) reelBtn.addEventListener("click", () => {
-      if (reel.paused) { delete reel.dataset.userPaused; tryPlay(); } else { reel.dataset.userPaused = "1"; reel.pause(); }
-    });
-    sync();
+      window.addEventListener(ev, () => { if (cur().paused) tryPlay(); }, { once: true, passive: true }));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+    prev.disabled = true;
+    tryPlay(); sync();
   }
+
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

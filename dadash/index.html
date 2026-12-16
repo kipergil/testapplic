@@ -65,6 +65,7 @@
       <svg class="menu-logo"><use href="#logo" /></svg>
       <p class="menu-card-h">Visit us</p>
       <address>Dadash · Camden Market<br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</address>
+      <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dadash%2C+Hawley+Wharf%2C+Chalk+Farm+Road%2C+London+NW1+8AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Maps</a>
       <p class="menu-card-h">Say hi</p>
       <a class="menu-ig" href="https://www.instagram.com/dadashlondon/" target="_blank" rel="noopener">@dadashlondon ↗</a>
     </aside>
@@ -89,12 +90,29 @@
 
     <div class="hero-visual">
       <div class="reel-glow" aria-hidden="true"></div>
-      <figure class="reel">
-        <video class="reel-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp"
-               aria-label="Kubra and Onur stretching Sarıyer börek dough by hand at Dadash, Camden">
-          <source src="video/hero.mp4" type="video/mp4" />
-          <source src="video/hero.webm" type="video/webm" />
-        </video>
+      <figure class="reel" aria-roledescription="carousel" aria-label="Dadash börek videos">
+        <div class="reel-track">
+          <div class="reel-slide" role="group" aria-label="1 of 2: stretching the dough">
+            <video class="reel-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp"
+                   aria-label="Kubra and Onur stretching Sarıyer börek dough by hand at Dadash, Camden">
+              <source src="video/hero.mp4" type="video/mp4" />
+              <source src="video/hero.webm" type="video/webm" />
+            </video>
+          </div>
+          <div class="reel-slide" role="group" aria-label="2 of 2: the golden result">
+            <video class="reel-video" muted loop playsinline preload="metadata" poster="img/hero-poster2.webp"
+                   aria-label="A freshly baked spinach börek spiral being turned out of its tray and cut open">
+              <source src="video/hero2.mp4" type="video/mp4" />
+              <source src="video/hero2.webm" type="video/webm" />
+            </video>
+          </div>
+        </div>
+        <div class="reel-dots" role="tablist" aria-label="Choose video">
+          <button type="button" role="tab" class="on" aria-selected="true" aria-label="Video 1: stretching the dough"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Video 2: the golden result"></button>
+        </div>
+        <button class="reel-nav prev" type="button" aria-label="Previous video">‹</button>
+        <button class="reel-nav next" type="button" aria-label="Next video">›</button>
         <button class="reel-toggle" type="button" aria-label="Pause video"><span class="ic-pause"></span><span class="ic-play"></span></button>
         <a class="reel-link" href="https://www.instagram.com/reel/DZxZ0OkNmx6/" target="_blank" rel="noopener">Watch the full reel on Instagram ↗</a>
       </figure>
@@ -280,11 +298,12 @@
       <div class="info reveal">
         <p class="info-h">Now open</p>
         <p><b>Dadash · Camden Market</b><br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</p>
+        <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dadash%2C+Hawley+Wharf%2C+Chalk+Farm+Road%2C+London+NW1+8AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Maps</a>
         <p class="hours"><b>Hours</b> <mark class="ph" title="Placeholder — hours to be confirmed">Daily, 11:30 – 21:00</mark></p>
         <p class="open-line"><i class="dot"></i><span class="open-text2">Checking the oven…</span></p>
       </div>
       <div class="find-ctas reveal">
-        <a class="btn magnetic" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=51.5421%2C-0.1447">Get directions ↗</a>
+        <a class="btn magnetic" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dadash%2C+Hawley+Wharf%2C+Chalk+Farm+Road%2C+London+NW1+8AA">Get directions ↗</a>
         <a class="btn btn-ghost magnetic" target="_blank" rel="noopener" href="https://www.instagram.com/dadashlondon/">Message us on Instagram</a>
       </div>
       <p class="moved reveal">Looking for us at <s>268 Hackney Road</s>? We've moved — the dotted line shows the way.</p>
@@ -333,8 +352,9 @@
     <div>
       <h4 class="foot-h">Visit us</h4>
       <address>Dadash · Camden Market<br />Hawley Wharf, Chalk Farm Road<br />London NW1 8AA</address>
+      <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dadash%2C+Hawley+Wharf%2C+Chalk+Farm+Road%2C+London+NW1+8AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Maps</a>
       <p class="foot-hours">Open daily · <mark class="ph" title="Placeholder — hours to be confirmed">11:30 – 21:00</mark></p>
-      <a class="foot-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=51.5421%2C-0.1447">Get directions ↗</a>
+      <a class="foot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dadash%2C+Hawley+Wharf%2C+Chalk+Farm+Road%2C+London+NW1+8AA">Get directions ↗</a>
     </div>
     <div>
       <h4 class="foot-h">Explore</h4>
