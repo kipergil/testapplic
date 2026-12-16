@@ -139,9 +139,6 @@ body.menu-open .nav nav, body.menu-open .nav-ig { opacity: 0; pointer-events: no
 @keyframes spin { to { rotate: 360deg; } }
 .stamp { position: absolute; right: -2%; top: 2%; width: clamp(90px, 11vw, 140px); aspect-ratio: 1; z-index: 4; rotate: 12deg; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(27,22,19,.35)); }
 @keyframes bob { 50% { translate: 0 -12px; rotate: 6deg; } }
-.scroll-cue { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; width: 28px; height: 46px; border: 2px solid var(--ink); border-radius: 20px; z-index: 3; }
-.scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; translate: -50% 0; background: var(--ink); border-radius: 2px; animation: cue 1.8s var(--ease) infinite; }
-@keyframes cue { 0% { opacity: 0; top: 6px; } 40% { opacity: 1; } 100% { opacity: 0; top: 26px; } }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 6.5rem; } .hero-visual { order: -1; } }
 
 /* marquee */
