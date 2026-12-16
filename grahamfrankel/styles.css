@@ -159,13 +159,14 @@ p{margin:0 0 1em}
 .item{display:grid;grid-template-columns:6.5rem 1fr;gap:1.5rem;align-items:center;padding:1.5rem;border:2px solid rgba(255,255,255,.35)}
 .item h3{font-size:1.5rem}
 .item p{font-size:1rem;color:#cfdcd6;margin:.3rem 0 1rem;line-height:1.45}
+.buy.note{padding:2.5rem 0}
+.buy.note p{margin:0;max-width:44rem;color:#cfdcd6;font-size:1rem}
 .ask{margin:2.5rem 0 0;max-width:40rem;color:#cfdcd6;font-size:1rem}
 
 footer{background:var(--table-deep);color:#cfdcd6;border-top:1px solid rgba(255,255,255,.2);padding:2rem 0 2.5rem;font:500 .95rem var(--display)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
 footer a{color:#fff}
 
-.mobile-buy{display:none}
 
 @media (max-width:60rem){
   .side{grid-template-columns:1fr;padding:1.75rem}
@@ -173,7 +174,7 @@ footer a{color:#fff}
   .all{columns:1}
 }
 @media (max-width:46rem){
-  body{font-size:1.06rem;padding-bottom:4.25rem}
+  body{font-size:1.06rem}
   .hero{padding:2.5rem 0 3rem}
   .court{grid-template-columns:1fr}
   .court::before{left:-1rem;right:-1rem;top:50%;bottom:auto;width:auto;height:3px;margin:-1.5px 0 0}
@@ -211,6 +212,4 @@ footer a{color:#fff}
   .facts{gap:1.5rem}
   .item{grid-template-columns:5rem 1fr;padding:1.1rem}
   .item .btn{padding:.6rem 1rem;font-size:.92rem}
-  .mobile-buy{display:flex;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.6rem .75rem;background:var(--table-deep);border-top:1px solid rgba(255,255,255,.25)}
-  .mobile-buy .btn{flex:1;text-align:center;padding:.65rem .5rem;font-size:.95rem}
 }
