@@ -5,7 +5,14 @@
   if (track) {
     const slides = [...track.children];
     const vids = slides.map(s => s.querySelector("video"));
-    const dots = [...document.querySelectorAll(".reel-dots button")];
+    const dots = [...document.querySelectorAll(".reel-tabs button")];
+    const sticker = document.querySelector(".reel-sticker");
+    const quips = [
+      ["Zero machines. 100% hands 🙌", "Stretching… stretching… 🫠", "Yes, it really is that thin 👀", "Dough with a black belt 🥋", "Read the newspaper through it 📰"],
+      ["Ta-da! 🎉", "Golden. Flaky. Gone in 5 min 😋", "That crunch though 🔊", "Hello, gorgeous ✨", "Please hold the spiral 🌀"]
+    ];
+    const used = [0, 0];
+    const quip = i => { used[i] = (used[i] + 1) % quips[i].length; sticker.textContent = quips[i][used[i]]; sticker.classList.remove("pop"); void sticker.offsetWidth; sticker.classList.add("pop"); };
     const prev = document.querySelector(".reel-nav.prev");
     const next = document.querySelector(".reel-nav.next");
     const btn = document.querySelector(".reel-toggle");
@@ -24,7 +31,7 @@
       dots.forEach((d, n) => { d.classList.toggle("on", n === i); d.setAttribute("aria-selected", n === i); });
       prev.disabled = i === 0; next.disabled = i === slides.length - 1;
       link.href = links[i];
-      tryPlay(); sync();
+      quip(i); tryPlay(); sync();
     }
     const goTo = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
     let t;
@@ -38,6 +45,7 @@
       window.addEventListener(ev, () => { if (cur().paused) tryPlay(); }, { once: true, passive: true }));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
     prev.disabled = true;
+    sticker.textContent = quips[0][0];
     tryPlay(); sync();
   }
 
