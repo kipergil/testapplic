@@ -12,6 +12,18 @@
     document.querySelector('.all.short').classList.remove('short');more.hidden=true;
   });
 
+  // Count clicks on the Amazon buttons (Vercel Web Analytics, no cookies).
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="amazon."]');
+    if(!a||!window.va)return;
+    var sec=a.closest('section');
+    window.va('event',{name:'Buy click',data:{
+      book:a.href.indexOf('B08C7DV88B')>-1?'Ping!':"Kate's Progress",
+      page:location.pathname,
+      place:sec?(sec.className.split(' ').pop()||'page'):'page'
+    }});
+  });
+
   // A ball that wanders the table and bounces off its edges at a slightly random angle.
   var court=document.querySelector('.court'),ball=court&&court.querySelector('.ball');
   if(ball){
