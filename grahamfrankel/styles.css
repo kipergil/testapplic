@@ -49,8 +49,8 @@ p{margin:0 0 1em}
 
 /* hero: the table */
 .hero{background:var(--table);color:#fff;padding:3.5rem 0 4rem;overflow:hidden}
-.hero h1{font-size:clamp(2.2rem,5.2vw,4rem);max-width:17ch}
-.hero .lede{font-size:1.2rem;max-width:44ch;margin:1.25rem 0 2.75rem;color:#dfe9e4}
+.hero h1{font-size:clamp(2.2rem,5.2vw,4rem);text-wrap:balance}
+.hero .lede{font-size:1.2rem;max-width:62ch;margin:1.25rem 0 2.75rem;color:#dfe9e4}
 .court{position:relative;border:3px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr}
 .net{--mesh:rgba(255,255,255,.5);width:18px;margin:-1.25rem -9px;border:solid var(--line);border-width:0 3px;
   background:repeating-linear-gradient(0deg,var(--mesh) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,var(--mesh) 0 1px,transparent 1px 6px),rgba(0,0,0,.18)}
