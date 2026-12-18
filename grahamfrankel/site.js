@@ -11,4 +11,36 @@
   if(more)more.firstElementChild.addEventListener('click',function(){
     document.querySelector('.all.short').classList.remove('short');more.hidden=true;
   });
+
+  // A ball that wanders the table and bounces off its edges at a slightly random angle.
+  var court=document.querySelector('.court'),ball=court&&court.querySelector('.ball');
+  if(ball){
+    var size=16,speed=130,x,y,vx,vy,last=0,raf=0,seen=true;
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function aim(a){vx=Math.cos(a)*speed;vy=Math.sin(a)*speed;}
+    function draw(){ball.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';}
+    function jitter(){ // keep the bounce direction, vary the angle
+      var a=Math.atan2(vy,vx)+(Math.random()-.5)*.9,sx=vx<0?-1:1,sy=vy<0?-1:1;
+      aim(a);
+      if(Math.abs(vx)<speed*.3)vx=speed*.3*sx; if(Math.abs(vy)<speed*.3)vy=speed*.3*sy;
+      vx=Math.abs(vx)*sx;vy=Math.abs(vy)*sy;
+    }
+    function step(t){
+      raf=0;
+      var dt=Math.min((t-last)/1000,.05);last=t;
+      var w=court.clientWidth-size,h=court.clientHeight-size,hit=false;
+      x+=vx*dt;y+=vy*dt;
+      if(x<=0){x=0;vx=Math.abs(vx);hit=true}else if(x>=w){x=w;vx=-Math.abs(vx);hit=true}
+      if(y<=0){y=0;vy=Math.abs(vy);hit=true}else if(y>=h){y=h;vy=-Math.abs(vy);hit=true}
+      if(hit)jitter();
+      draw();run();
+    }
+    function run(){if(!raf&&seen&&!document.hidden&&!still){raf=requestAnimationFrame(step);}}
+    function wake(){last=performance.now();run();}
+    x=Math.random()*(court.clientWidth-size);y=Math.random()*(court.clientHeight-size);
+    aim(Math.random()*Math.PI*2);jitter();draw();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;wake();}).observe(court);
+    document.addEventListener('visibilitychange',wake);
+    wake();
+  }
 })();
