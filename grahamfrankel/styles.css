@@ -177,27 +177,27 @@ footer a{color:#fff}
   body{font-size:1.06rem}
   .hero{padding:2.5rem 0 3rem}
   .court{grid-template-columns:1fr}
-  .court::before{left:-1rem;right:-1rem;top:50%;bottom:auto;width:auto;height:3px;margin:-1.5px 0 0}
-  .side{grid-template-columns:5.5rem 1fr;gap:0 1.25rem;padding:1.5rem 1.25rem 2rem}
-  .side > a{grid-row:1 / span 3}
-  .side > div{display:contents}
+  .court::before{display:none}
+  .side{grid-template-columns:1fr;gap:1.5rem;padding:2rem 1.25rem 2.25rem;text-align:center}
+  .side > a{width:12.5rem;max-width:70%;margin:0 auto}
   .side img{max-width:none}
-  .side p.hook{margin-bottom:0}
-  .side .actions{grid-column:1 / -1;margin-top:1.25rem}
-  .side + .side{padding-top:2.25rem}
-  .side h2{font-size:1.6rem}
+  .side p.hook{max-width:22rem;margin-left:auto;margin-right:auto}
+  .side .actions{justify-content:center}
+  .side + .side{padding-top:2.75rem;border-top:3px solid var(--line)}
+  .side h2{font-size:1.8rem}
   .ball{display:none}
   .band{padding:3.5rem 0}
   .book,.book.flip,.author,.shelf,.teaser,.teaser.flip{grid-template-columns:1fr;gap:2rem}
-  .teaser > a,.teaser.flip > a{order:0;max-width:11rem}
+  .teaser > a,.teaser.flip > a{order:0;width:15rem;max-width:75%;margin:0 auto}
   .about{grid-template-columns:1fr;gap:2.5rem}
   .pull{position:static}
   .pagehead{padding:2rem 0 2.75rem}
   .pagehead .wrap{grid-template-columns:1fr;gap:1.75rem}
-  .pagehead img{max-width:11rem}
+  .pagehead img{width:15rem;max-width:75%;margin:0 auto}
   .pagehead .hook{font-size:1.12rem}
   .meet{grid-template-columns:5.5rem 1fr;gap:1.25rem;align-items:start}
-  .other .wrap{grid-template-columns:5.5rem 1fr;gap:1.25rem;align-items:start}
+  .other .wrap{grid-template-columns:1fr;gap:1.5rem}
+  .other .wrap > a{width:11rem;max-width:60%;margin:0 auto}
   .top .btn{display:none}
   .js .menu-btn{display:inline-flex}
   .js .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--chalk);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px rgba(23,33,29,.18);padding:.25rem 1.5rem 1rem}
@@ -210,6 +210,7 @@ footer a{color:#fff}
   .cover{position:static;max-width:13rem}
   .author img{max-width:11rem}
   .facts{gap:1.5rem}
-  .item{grid-template-columns:5rem 1fr;padding:1.1rem}
+  .item{grid-template-columns:1fr;gap:1.1rem;padding:1.5rem 1.1rem;text-align:center}
+  .item img{width:9rem;margin:0 auto}
   .item .btn{padding:.6rem 1rem;font-size:.92rem}
 }
