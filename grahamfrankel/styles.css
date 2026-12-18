@@ -60,7 +60,7 @@ p{margin:0 0 1em}
 .side .kind{font:500 .95rem var(--display);color:#bcd3ca;margin:.35rem 0 .9rem}
 .side p.hook{font-size:1.05rem;line-height:1.5;margin-bottom:1.25rem;color:#eef4f1}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.ball{position:absolute;z-index:2;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--ball);box-shadow:0 3px 6px rgba(0,0,0,.3);pointer-events:none;will-change:transform}
+.ball{position:absolute;z-index:2;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 3px 7px rgba(0,0,0,.45);pointer-events:none;will-change:transform}
 
 /* page head on book and author pages */
 .pagehead{background:var(--table);color:#fff;padding:3.5rem 0 4rem}

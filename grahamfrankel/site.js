@@ -15,8 +15,7 @@
   // A ball that wanders the table and bounces off its edges at a slightly random angle.
   var court=document.querySelector('.court'),ball=court&&court.querySelector('.ball');
   if(ball){
-    var size=16,speed=130,x,y,vx,vy,last=0,raf=0,seen=true;
-    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var size=16,speed=window.matchMedia('(prefers-reduced-motion: reduce)').matches?60:130,x,y,vx,vy,last=0,raf=0,seen=true;
     function aim(a){vx=Math.cos(a)*speed;vy=Math.sin(a)*speed;}
     function draw(){ball.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';}
     function jitter(){ // keep the bounce direction, vary the angle
@@ -35,7 +34,7 @@
       if(hit)jitter();
       draw();run();
     }
-    function run(){if(!raf&&seen&&!document.hidden&&!still){raf=requestAnimationFrame(step);}}
+    function run(){if(!raf&&seen&&!document.hidden){raf=requestAnimationFrame(step);}}
     function wake(){last=performance.now();run();}
     x=Math.random()*(court.clientWidth-size);y=Math.random()*(court.clientHeight-size);
     aim(Math.random()*Math.PI*2);jitter();draw();
