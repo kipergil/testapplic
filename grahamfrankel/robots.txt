@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grahamfrankel.vercel.app/sitemap.xml
