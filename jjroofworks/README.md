@@ -1,12 +1,14 @@
 # Hartridge Roofing
 
+Deployed from this folder by the `jjroofworks` Vercel project.
+
 A static roofing website in plain HTML, CSS and JavaScript. No build step: open `index.html` or serve the folder.
 
 Hartridge Roofing is an invented business. Before launch, replace:
 
 | What | Where |
 | --- | --- |
-| `https://www.hartridge-roofing.example` | all `.html` files, `sitemap.xml`, `robots.txt` |
+| `https://jjroofworks.vercel.app` | all `.html` files, `sitemap.xml`, `robots.txt` |
 | `01632 960 142` and `+441632960142` (a number reserved for fiction) | all `.html` files, `js/main.js` |
 | `hello@hartridge-roofing.example` | all `.html` files, `js/main.js` |
 | Opening hours | all `.html` files |
