@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jmroofworks.vercel.app/sitemap.xml
+Sitemap: https://www.jmroofworks.co.uk/sitemap.xml

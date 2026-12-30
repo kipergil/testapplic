@@ -1,4 +1,4 @@
-/* Hartridge Roofing. Colours come from the roof: slate, lichen, lead, overcast sky. */
+/* JM Roofworks. Colours come from the roof: slate, lichen, lead, overcast sky. */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--slate:#3d3650;--ink:#241f33;--sky:#dfe8ec;--mist:#f1f5f6;--lichen:#f0c52e;--lead:#586270;--rule:#c5ced4;--error:#9c2f1c;--gap:clamp(3.5rem,8vw,6.5rem)}
 *{box-sizing:border-box}
@@ -131,6 +131,15 @@ main>.signs{background:var(--sky);padding-block:clamp(2.5rem,6vw,4.5rem)}
 .crumbs ol{display:flex;flex-wrap:wrap}
 .crumbs li+li::before{content:"/";margin-inline:.55rem;color:var(--lead)}
 
+.facts ul{display:grid;gap:1.5rem 2.5rem}
+.facts li{font-size:1.05rem}
+.facts strong{display:block;font-size:1.3rem;font-stretch:108%;font-weight:700;color:var(--slate);line-height:1.2;margin-bottom:.25rem}
+main>.facts{padding-block:clamp(2.5rem,5vw,4rem)}
+main>.facts+section.wrap{padding-top:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:30rem){.facts ul{grid-template-columns:1fr 1fr}}
+@media(min-width:60rem){.facts ul{grid-template-columns:repeat(4,1fr)}}
+
 /* before and after */
 .compare{margin:0}
 .compare-stage{--x:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--sky)}
@@ -146,13 +155,11 @@ main>.signs{background:var(--sky);padding-block:clamp(2.5rem,6vw,4.5rem)}
 .works{display:grid;gap:3rem}
 
 /* reviews */
-.rev-note{background:#fff6d3;border-left:6px solid var(--lichen);padding:1rem 1.25rem;max-width:none;margin-bottom:1.75rem}
 .rev-grid{display:grid;gap:1.5rem;margin-bottom:1.75rem}
 .rev{margin:0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:1.5rem;display:flex;flex-direction:column}
 .rev p{flex:1}
 .rev footer{background:none;color:inherit;padding:0!important}
 .stars{color:var(--slate);font-size:1.2rem;letter-spacing:.1em;margin-bottom:.6rem}
-.rev .sample{align-self:start;background:var(--lichen);font-weight:650;font-size:.92rem;border-radius:4px;padding:.2rem .55rem;margin-bottom:.9rem}
 .rev cite{font-style:normal;font-weight:680;display:block}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
 .filters button{font:560 1rem/1.2 Archivo,Arial,sans-serif;min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--slate);border-radius:4px;background:#fff;color:var(--slate);cursor:pointer}

@@ -2,8 +2,8 @@
   // Paste a form service address here (Formspree, Basin, your own API) to receive enquiries directly.
   // While it is empty, the form opens the visitor's email app with the message filled in.
   const FORM_ENDPOINT = "";
-  const EMAIL = "hello@hartridge-roofing.example";
-  const PHONE = "01632 960 142";
+  const EMAIL = "info@jmroofworks.co.uk";
+  const PHONE = "07498 280851";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -62,17 +62,14 @@
 
   // Reviews
   $$("[data-reviews]").forEach(box => {
-    const limit = +box.dataset.reviews, all = window.REVIEWS || [], profiles = window.PROFILES || [];
-    if (all.some(r => r.sample)) box.append(el("p", "rev-note", "These are samples that show the layout. Genuine customer reviews will replace them before launch."));
+    const limit = +box.dataset.reviews, all = window.REVIEWS || [];
+    if (!all.length) return;
     const grid = el("div", "rev-grid");
     const draw = job => {
       grid.replaceChildren(...all.filter(r => !job || r.job === job).slice(0, limit || undefined).map(r => {
         const q = el("blockquote", "rev");
-        if (r.sample) q.append(el("span", "sample", "Sample"));
-        else {
-          const s = el("div", "stars", "★".repeat(r.stars) + "☆".repeat(5 - r.stars));
-          s.setAttribute("role", "img"); s.setAttribute("aria-label", `${r.stars} out of 5 stars`); q.append(s);
-        }
+        const s = el("div", "stars", "★".repeat(r.stars) + "☆".repeat(5 - r.stars));
+        s.setAttribute("role", "img"); s.setAttribute("aria-label", `${r.stars} out of 5 stars`); q.append(s);
         const foot = el("footer");
         foot.append(el("cite", "", r.name), el("span", "", `${r.job}, ${r.place}`));
         q.append(el("p", "", r.text), foot);
@@ -89,11 +86,6 @@
       box.append(bar);
     }
     draw(""); box.append(grid);
-    if (profiles.length) {
-      const p = el("p", "", "Read them at the source: ");
-      profiles.forEach((x, i) => { const a = el("a", "", x.name); a.href = x.url; a.rel = "noopener"; if (i) p.append(", "); p.append(a); });
-      box.append(p);
-    }
   });
 
   // Postcode check
@@ -103,8 +95,8 @@
     const out = $(".area-out", area), v = area.pc.value.toUpperCase().trim();
     const m = v.match(/^([A-Z]{1,2})(\d[A-Z\d]?)?(?:\s*\d[A-Z]{2})?$/);
     if (!m) { out.textContent = "Enter the first part of your postcode, such as AL1 or SG14."; area.pc.focus(); return; }
-    if (["AL", "SG", "WD"].includes(m[1])) out.textContent = `Yes, we cover ${m[1]} postcodes.`;
-    else if (["HP", "EN", "CM", "LU", "HA", "NW", "CB"].includes(m[1])) out.textContent = `We cover part of ${m[1]}. Ring ${PHONE} and we’ll confirm.`;
+    if (["AL", "SG", "WD", "EN"].includes(m[1])) out.textContent = `Yes, we cover ${m[1]} postcodes.`;
+    else if (["HP", "CM", "LU", "HA", "NW", "CB"].includes(m[1])) out.textContent = `Only part of ${m[1]} is in Hertfordshire. Ring ${PHONE} and we’ll confirm.`;
     else out.textContent = `${m[1]} is outside our usual area. Ring ${PHONE} and we’ll tell you if we can help.`;
     const q = $("#q-post"); if (q && !q.value) q.value = v;
   });
