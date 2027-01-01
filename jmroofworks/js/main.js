@@ -62,39 +62,47 @@
     pick("tiles");
   }
 
-  // Before and after
-  $$("[data-compare]").forEach(f => {
-    const r = $("input", f), stage = $(".compare-stage", f);
-    const set = () => { stage.style.setProperty("--x", r.value + "%"); r.setAttribute("aria-valuetext", `${r.value}% before, ${100 - r.value}% after`); };
-    r.addEventListener("input", set); set();
-  });
+  // Review filter
+  const wall = $("[data-wall]");
+  if (wall) {
+    const bar = $(".filters", wall), cards = $$(".rev", wall);
+    bar.hidden = false;
+    $$("button", bar).forEach(b => b.addEventListener("click", () => {
+      $$("button", bar).forEach(x => x.setAttribute("aria-pressed", x === b));
+      cards.forEach(c => { c.hidden = !!b.dataset.f && c.dataset.job !== b.dataset.f; });
+      $("[role=status]", wall).textContent = `${cards.filter(c => !c.hidden).length} reviews shown`;
+    }));
+  }
 
-  // Reviews
-  $$("[data-reviews]").forEach(box => {
-    const limit = +box.dataset.reviews, all = window.REVIEWS || [];
-    if (!all.length) return;
-    const grid = el("div", "rev-grid");
-    const draw = job => {
-      grid.replaceChildren(...all.filter(r => !job || r.job === job).slice(0, limit || undefined).map(r => {
-        const q = el("blockquote", "rev");
-        const s = el("div", "stars", "★".repeat(r.stars) + "☆".repeat(5 - r.stars));
-        s.setAttribute("role", "img"); s.setAttribute("aria-label", `${r.stars} out of 5 stars`); q.append(s);
-        const foot = el("footer");
-        foot.append(el("cite", "", r.name), el("span", "", `${r.job}, ${r.place}`));
-        q.append(el("p", "", r.text), foot);
-        return q;
-      }));
+  // Photo viewer. Without JavaScript or <dialog>, each photo simply opens on its own.
+  if (window.HTMLDialogElement) $$("[data-gallery]").forEach(g => {
+    const links = $$("[data-shot]", g);
+    let at = 0, box;
+    const show = i => {
+      at = (i + links.length) % links.length;
+      const thumb = $("img", links[at]), img = $("img", box);
+      img.src = links[at].href; img.alt = thumb.alt;
+      $(".view-cap", box).textContent = thumb.alt;
+      $(".view-pos", box).textContent = `Photo ${at + 1} of ${links.length}`;
     };
-    if (!limit) {
-      const bar = el("div", "filters"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter reviews by job");
-      ["", ...new Set(all.map(r => r.job))].forEach((j, i) => {
-        const b = el("button", "", j || "All reviews"); b.type = "button"; b.setAttribute("aria-pressed", i === 0);
-        b.addEventListener("click", () => { $$("button", bar).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(j); });
-        bar.append(b);
-      });
-      box.append(bar);
-    }
-    draw(""); box.append(grid);
+    const open = i => {
+      if (!box) {
+        box = el("dialog", "view"); box.setAttribute("aria-label", "Photo viewer");
+        const btn = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; };
+        const text = el("div", "view-text"); text.setAttribute("aria-live", "polite");
+        text.append(el("p", "view-cap"), el("p", "view-pos"));
+        const bar = el("div", "view-bar");
+        if (links.length > 1) bar.append(btn("view-prev", "Previous", () => show(at - 1)), text, btn("view-next", "Next", () => show(at + 1)));
+        else bar.append(text);
+        box.append(btn("view-close", "Close", () => box.close()), el("img"), bar);
+        box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+        box.addEventListener("click", e => { if (e.target === box) box.close(); });
+        box.addEventListener("close", () => links[at].focus());
+        document.body.append(box);
+      }
+      show(i); box.showModal();
+    };
+    links.forEach((a, i) => a.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(i); }));
   });
 
   // Postcode check

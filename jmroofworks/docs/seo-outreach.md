@@ -26,10 +26,10 @@ For "roofers near me" searches Google shows the map first, and this profile deci
 | Needed | What it unlocks |
 |---|---|
 | Typical price ranges | A cost guide, the most common type of search we found |
-| Photos of real jobs, with the town and the work done | A real portfolio, and a page for any place with three or more jobs |
+| The town and date of each job in the gallery | Captions people search for, and a page for any place with three or more jobs |
 | Registered address | A legal requirement for company websites, and the address Google asks for in business markup |
 | Opening hours | Hours in search results |
-| Genuine reviews, with permission | Quotes on the site (`js/reviews.js`) |
+| A check of the reviews on `/reviews` | Confidence that each one is from a real customer and still on Google |
 | Review of the three guides in `drafts/` | Pages for leak, planning and "how to choose" searches |
 | Experience of rubber, fibreglass and felt roofs | A comparison guide |
 

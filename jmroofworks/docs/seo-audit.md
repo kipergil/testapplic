@@ -159,3 +159,9 @@ Not written:
 - `scripts/indexnow.py` and its key file. Nothing has been sent: it refuses to run until the domain serves the key
 - `img/badge.svg` with a snippet for partners
 - `llms.txt`
+
+## Real photos and reviews (1 January 2027)
+
+- `/portfolio` is now a gallery of 19 real jobs, with `ImageGallery` markup. `/gallery` redirects to it. The illustrated before/after sliders are gone.
+- `/reviews` shows 29 Google reviews, 3 of them featured. Service pages and the home page use real photos.
+- No star-rating markup: Google doesn't allow a business to mark up reviews of itself for star results.

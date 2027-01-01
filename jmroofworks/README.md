@@ -14,5 +14,10 @@ The `jmroofworks` Vercel project deploys this folder.
 - The 32-character `.txt` file is the IndexNow key. It is meant to be public; don't delete it.
 - SEO decisions and measurements are in `docs/seo-audit.md`.
 - `js/main.js`: set `FORM_ENDPOINT` to receive quote requests directly. While empty, the form opens the visitor's email app.
-- `js/reviews.js`: add genuine reviews here to show them on the site.
 - The Archivo font is under the SIL Open Font License (`fonts/LICENSE.txt`).
+
+## Photos and reviews
+
+- Photos are in `img/work/`, two files each: `name.webp` (up to 1440 px) and `name-small.webp` (720 px). To add one, copy a `<figure>` in `portfolio.html`. Hide house numbers, number plates and faces first, and re-save the photo so its location data is removed.
+- Reviews are in `reviews.html` and `index.html`, copied word for word from the firm's Google listing. Don't edit their wording. Update the "43 Google reviews, January 2027" line on both pages when it changes.
+- Two reviews with identical wording under different names were left out on purpose.
