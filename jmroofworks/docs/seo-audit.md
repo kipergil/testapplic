@@ -102,3 +102,22 @@ The firm has supplied no jobs, photos or prices by place, so town pages could on
 - After that, from Search Console: queries, pages and indexed count for the last 16 months, including the old site's history.
 - From Bing Webmaster Tools: the same, by importing the Search Console property.
 - Registered address, opening hours, typical price ranges, job photos.
+
+## Phase 1: technical and on-page (1 January 2027)
+
+| Measure | Before | After |
+|---|---|---|
+| Crawl problems | 2 | 0 |
+| Old-site addresses that answer without a redirect | 0 of 4 | 4 of 4 (`/home` redirects to `/`) |
+| Pages with `FAQPage` markup matching visible questions | 0 | 6 |
+| Share images | 1, shared by all pages | 1 per page |
+| PNG favicons and logo | none | 96, 180 and 512 px |
+
+Also done:
+- Titles and H1s lead with the phrases people type: "roofers", "flat roof repairs", "gutter repairs", "chimney repairs".
+- Essex and north London added to the copy, `areaServed` and the postcode checker.
+- `WebSite` has `alternateName`; the business has `logo` and a service catalogue; `/services` has `ItemList`.
+- `noindex` 404 page. Sitemap generated from the pages with real change dates.
+- Building Regulations answer corrected to match the Planning Portal.
+
+No `SearchAction`, because the site has no search. No redirect from `*.vercel.app` yet: until the domain moves it would send visitors to the old site.

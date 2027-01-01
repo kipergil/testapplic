@@ -1,15 +1,20 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ],
   "redirects": [
-    { "source": "/services", "destination": "/services.html", "permanent": true },
-    { "source": "/portfolio", "destination": "/our-work.html", "permanent": true },
-    { "source": "/reviews", "destination": "/reviews.html", "permanent": true },
-    { "source": "/contact", "destination": "/contact.html", "permanent": true }
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/our-work", "destination": "/portfolio", "permanent": true },
+    { "source": "/our-work.html", "destination": "/portfolio", "permanent": true }
   ]
 }
