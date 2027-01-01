@@ -81,24 +81,34 @@ main>.hero{background:var(--sky);padding-block:clamp(2rem,5vw,3.5rem) 0;overflow
 .house{display:block;width:100%;height:auto}
 .house [data-part]{transition:filter .2s}
 .house [data-part].on{filter:drop-shadow(0 0 0 var(--lichen)) drop-shadow(0 0 5px var(--lichen)) brightness(1.18)}
-.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer}
-.pin::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;border:7px solid var(--slate);box-shadow:0 0 0 3px #fff;transition:background .15s,border-color .15s,inset .15s}
-.pin:hover::before{inset:6px}
-.pin[aria-pressed=true]::before{inset:5px;background:var(--ink);border-color:var(--lichen);box-shadow:0 0 0 3px var(--ink)}
-.pin:focus-visible{border-radius:50%}
-.pin span{position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);background:var(--ink);color:#fff;font:600 .92rem/1.2 Archivo,Arial,sans-serif;padding:.35rem .6rem;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none}
-.pin[aria-pressed=true] span,.pin:hover span,.pin:focus-visible span{opacity:1}
-.pin:hover,.pin:focus-visible{z-index:3}
+.marker{position:absolute;width:clamp(48px,12%,76px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:6px solid var(--lichen);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 3px var(--ink);pointer-events:none;transition:left .45s ease,top .45s ease}
+.marker span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:650;font-size:1.1rem;line-height:1.2;padding:.5rem .8rem;border-radius:4px;white-space:nowrap}
+html:not(.js) .stepper .step-btn,html:not(.js) .chooser{display:none}
 main>.diag{background:var(--slate);color:#fff;padding-block:2rem}
-.diag-grid{display:grid;gap:1.25rem 3rem}
-.diag h2{font-size:1.6rem;margin-bottom:.5rem}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:start;margin-bottom:1.75rem}
+.step-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-width:5.5rem;min-height:5rem;padding:.6rem .5rem;border:3px solid #fff;border-radius:6px;background:#fff;color:var(--ink);font:700 1.1rem/1.2 Archivo,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+.step-btn svg{width:2.4rem;height:2.4rem;order:-1}
+.step-btn:hover{background:var(--lichen);border-color:var(--lichen)}
+.step-btn:active{transform:translateY(2px)}
+.step-title{text-align:center;min-height:5.5rem;display:flex;flex-direction:column;justify-content:center}
+.step-title h2{font-size:clamp(1.3rem,3.4vw,2.2rem);margin:0 0 .35rem}
+.step-title p{margin:0 auto;font-size:clamp(1rem,2vw,1.1rem);white-space:nowrap}
+.diag-grid{display:grid;gap:1.5rem 3rem}
 .diag h3{margin-bottom:.4rem;color:var(--lichen)}
-.diag p{margin:0}
+.diag-grid p{margin:0;font-size:1.25rem;line-height:1.5}
+.light{font-size:1.1rem;padding:.5rem 0}
+.chooser{border-top:1px solid #ffffff59;margin-top:2rem;padding-top:1.5rem}
+.chooser h3{color:#fff}
+.chooser ul{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.chooser li{display:grid}
+.chooser button{min-height:3.75rem;padding:.6rem .75rem;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font:620 1.1rem/1.25 Archivo,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+.chooser button:hover{background:#ffffff24}
+.chooser button[aria-pressed=true]{background:var(--lichen);border-color:var(--lichen);color:var(--ink)}
 .light{color:#fff}
 .diag :focus-visible{outline-color:#fff}
 
 @media(max-width:39.99rem){
- .hero-call,.pin span{display:none}
+ .hero-call,.marker span{display:none}
  .hero-copy p{font-size:1.1rem;margin-bottom:1.1rem}
 }
 
@@ -225,7 +235,11 @@ footer a{color:#fff}
  .towns{columns:2}
  .quote-grid{grid-template-columns:1fr 1.5fr}
  .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
- .diag-grid{grid-template-columns:1.5fr 1fr auto;align-items:start}
+ .diag-grid{grid-template-columns:1.5fr 1fr 18rem;align-items:start}
+ .diag-grid p{min-height:3lh}
+ .chooser ul{grid-template-columns:repeat(3,1fr)}
+ .step-btn{flex-direction:row;gap:.75rem;min-width:11.5rem;min-height:4.5rem;font-size:1.25rem}
+ .step-btn svg{order:0}
  .diag .acts{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

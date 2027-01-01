@@ -35,20 +35,29 @@
   if (picker) {
     const parts = JSON.parse($("#parts").textContent);
     const out = k => $(`[data-d="${k}"]`);
-    const show = key => { pick(key); $("#diag").scrollIntoView({ block: "nearest" }); };
+    const keys = Object.keys(parts), marker = $(".marker", picker), pos = JSON.parse($("#spots").textContent);
+    let now = 0;
     const pick = key => {
       const p = parts[key];
-      $$("[data-pick]", picker).forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === key));
+      now = keys.indexOf(key);
+      $$("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === key));
       $$("[data-part]", picker).forEach(g => g.classList.toggle("on", g.dataset.part === key));
-      out("title").textContent = p.title;
+      marker.style.left = pos[key][0] + "%"; marker.style.top = pos[key][1] + "%";
+      out("title").textContent = out("label").textContent = p.title;
+      out("n").textContent = now + 1;
       out("text").textContent = p.text;
       out("when").textContent = p.when;
       out("quote").dataset.job = p.job;
       out("link").href = p.href;
       out("link").textContent = p.link;
     };
-    $$("[data-pick]", picker).forEach(b => b.addEventListener("click", () => show(b.dataset.pick)));
-    $$("[data-part]", picker).forEach(g => { g.style.cursor = "pointer"; g.addEventListener("click", () => show(g.dataset.part)); });
+    $$("[data-step]").forEach(b => b.addEventListener("click", () => pick(keys[(now + +b.dataset.step + keys.length) % keys.length])));
+    $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
+      pick(b.dataset.pick);
+      // The list sits below the answer, so bring the house and the answer back into view.
+      if (picker.getBoundingClientRect().top < 80) picker.scrollIntoView({ block: "start" });
+    }));
+    $$("[data-part]", picker).forEach(g => { g.style.cursor = "pointer"; g.addEventListener("click", () => pick(g.dataset.part)); });
     out("quote").addEventListener("click", e => { $("#q-job").value = e.currentTarget.dataset.job; });
     pick("tiles");
   }
