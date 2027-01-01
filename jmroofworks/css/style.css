@@ -33,18 +33,18 @@ main>section.wrap+section.wrap{padding-top:0}
 .split>*{min-width:0}
 
 /* header */
-.site-head{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.site-head{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
 .head-row{display:flex;align-items:center;gap:1rem;min-height:4.5rem}
-.logo{display:flex;align-items:center;gap:.6rem;color:var(--slate);text-decoration:none;font-weight:780;font-stretch:115%;font-size:1.25rem;line-height:1;margin-right:auto}
-.logo svg{width:2.75rem}
-.logo small{display:block;font-weight:500;font-stretch:100%;font-size:.86rem;margin-top:.2rem}
-.head-tel{display:none;align-items:center;gap:.45rem;font-weight:680;text-decoration:none;white-space:nowrap}
+.logo{margin-right:auto;padding-block:.6rem}
+.logo img{display:block;width:auto;height:3.5rem}
+.foot-logo{display:block;width:12rem;height:auto;margin-bottom:1.25rem}
+.head-tel{display:none;color:#fff;align-items:center;gap:.45rem;font-weight:680;text-decoration:none;white-space:nowrap}
 .head-tel svg,.call-bar svg{width:1.2rem;height:1.2rem}
 .head-cta{display:none}
 #nav a,.has-sub>button,.menu-btn{font:560 1.0625rem/1.2 Archivo,Arial,sans-serif;color:var(--ink);background:none;border:0;text-decoration:none;padding:.85rem .65rem;cursor:pointer;display:block;text-align:left}
 #nav a:hover,.has-sub>button:hover{text-decoration:underline;text-decoration-thickness:.16em}
 #nav a[aria-current]{box-shadow:inset 0 -3px var(--lichen)}
-.menu-btn{border:2px solid var(--slate);border-radius:4px;padding:.65rem 1rem}
+.menu-btn{color:#fff;border:2px solid #fff;border-radius:4px;padding:.65rem 1rem}
 .has-sub>button::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.5em;border:solid;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg)}
 .has-sub>button[aria-expanded=true]::after{transform:translateY(.1em) rotate(225deg)}
 .js #sub{display:none}
@@ -54,6 +54,7 @@ html:not(.js) .has-sub:not(:hover):not(:focus-within)>#sub{display:none}
  .js #nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--rule);padding:.5rem 1.25rem 1.25rem;max-height:calc(100dvh - 9rem);overflow:auto}
  .js #nav.open{display:block}
  html:not(.js) .menu-btn{display:none}
+ html:not(.js) #nav :is(a,button){color:#fff}
  html:not(.js) .head-row{flex-wrap:wrap}
  #nav>ul>li{border-bottom:1px solid var(--rule)}
  #nav>ul>li>*{width:100%}
@@ -63,6 +64,7 @@ html:not(.js) .has-sub:not(:hover):not(:focus-within)>#sub{display:none}
  .menu-btn{display:none}
  #nav>ul{display:flex;align-items:center}
  .has-sub{position:relative}
+ #nav>ul>li>a,.has-sub>button{color:#fff}
  #sub{position:absolute;top:100%;left:0;min-width:18rem;background:#fff;border:1px solid var(--rule);border-radius:0 0 6px 6px;padding:.5rem;box-shadow:0 14px 28px -14px #241f3366}
  .head-cta,.head-tel{display:inline-flex}
 }
@@ -258,7 +260,6 @@ footer a{color:#fff}
 .foot{display:grid;gap:2rem}
 .foot h2{font-size:1.1rem;margin-bottom:.6rem}
 .foot li a{display:inline-block;padding:.3rem 0}
-.foot-name{font-weight:750;font-stretch:112%;font-size:1.3rem}
 
 @media(min-width:40rem){
  .steps{grid-template-columns:1fr 1fr}
@@ -285,3 +286,4 @@ footer a{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-head,.call-bar,.quote form{display:none}}
+@media(max-width:22rem){.stepper{gap:.35rem}.step-btn{min-width:5rem;padding-inline:.35rem}}
