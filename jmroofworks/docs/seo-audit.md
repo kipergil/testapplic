@@ -121,3 +121,15 @@ Also done:
 - Building Regulations answer corrected to match the Planning Portal.
 
 No `SearchAction`, because the site has no search. No redirect from `*.vercel.app` yet: until the domain moves it would send visitors to the old site.
+
+## Phase 2: landing pages (1 January 2027)
+
+| Page | Cluster | Built from |
+|---|---|---|
+| `/areas` | Roofer + place | The postcode checker's own coverage list |
+| `/roof-problems` | Diagnosis | The six problems on the home page, which search engines could previously see only one of |
+
+13 indexable URLs (was 11), 0 crawl problems. Both pages are linked from the footer of every page.
+The list of 16 town names came off the home and contact pages and now appears once, on `/areas`.
+
+Not built, because there isn't enough real content: town or county pages, price pages, seasonal pages, other languages.

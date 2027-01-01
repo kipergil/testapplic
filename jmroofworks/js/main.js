@@ -105,7 +105,7 @@
     const m = v.match(/^([A-Z]{1,2})(\d[A-Z\d]?)?(?:\s*\d[A-Z]{2})?$/);
     if (!m) { out.textContent = "Enter the first part of your postcode, such as AL1 or SG14."; area.pc.focus(); return; }
     if (["AL", "SG", "WD", "EN", "N"].includes(m[1])) out.textContent = `Yes, we cover ${m[1]} postcodes.`;
-    else if (["HP", "CM", "LU", "HA", "NW", "CB", "IG", "RM", "E", "SS", "CO"].includes(m[1])) out.textContent = `We cover part of ${m[1]}. Ring ${PHONE} and we’ll confirm.`;
+    else if (["HP", "CM", "LU", "HA", "NW", "CB", "IG", "RM", "E"].includes(m[1])) out.textContent = `We cover part of ${m[1]}. Ring ${PHONE} and we’ll confirm.`;
     else out.textContent = `${m[1]} is outside our usual area. Ring ${PHONE} and we’ll tell you if we can help.`;
     const q = $("#q-post"); if (q && !q.value) q.value = v;
   });
