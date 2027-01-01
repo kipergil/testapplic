@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "routes": [
     { "src": "/roddas", "status": 308, "headers": { "Location": "/roddas/" } },
+    { "src": "/jmroofworks", "status": 308, "headers": { "Location": "/jmroofworks/" } },
     { "handle": "filesystem" },
     {
       "src": "/(?!.*\\.(?:js|css|png|jpg|jpeg|gif|svg|avif|ico|woff|woff2)$)(.*)",

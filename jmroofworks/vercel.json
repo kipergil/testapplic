@@ -1,0 +1,15 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/services", "destination": "/services.html", "permanent": true },
+    { "source": "/portfolio", "destination": "/our-work.html", "permanent": true },
+    { "source": "/reviews", "destination": "/reviews.html", "permanent": true },
+    { "source": "/contact", "destination": "/contact.html", "permanent": true }
+  ]
+}
