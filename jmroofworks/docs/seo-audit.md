@@ -133,3 +133,22 @@ No `SearchAction`, because the site has no search. No redirect from `*.vercel.ap
 The list of 16 town names came off the home and contact pages and now appears once, on `/areas`.
 
 Not built, because there isn't enough real content: town or county pages, price pages, seasonal pages, other languages.
+
+## Phase 3: content (1 January 2027)
+
+Three guides are saved as drafts in `drafts/`. They are not deployed, not in the sitemap and marked `noindex`.
+
+| Draft | Searches it answers |
+|---|---|
+| `roof-leaking-in-heavy-rain` | roof leaking in heavy rain, damp patch on ceiling after heavy rain, does home insurance cover roof leaks |
+| `how-to-choose-a-roofer` | how to choose a good roofer, how to find a reputable roofer |
+| `planning-permission-new-roof` | do i need planning permission for a new roof uk |
+
+Each has a yellow box listing what the owner must check. **To publish one:** delete the box, move the file up into `jmroofworks/`, replace the
+`robots` tag with a `canonical` tag, add `datePublished` and `dateModified` to its `Article` markup, link to it from `/roof-problems`, then rebuild the sitemap.
+
+Not written:
+- **EPDM vs GRP vs felt.** Strong demand, but the trade body pages that would back it up blocked access or didn't cover it. The owner's own experience could fill this gap.
+- **What a new roof or repair costs.** The strongest demand of all. It needs the firm's real price ranges.
+
+**Linkable asset:** `/roof-problems`, which explains how it rates urgency and invites others to cite it. It has no `Dataset` markup because it is advice, not data.
