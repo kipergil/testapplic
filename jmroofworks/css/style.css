@@ -292,3 +292,9 @@ footer a{color:#fff}
 @media print{.site-head,.call-bar,.quote form{display:none}}
 @media(max-width:22rem){.stepper{gap:.35rem}.step-btn{min-width:5rem;padding-inline:.35rem}}
 html:not(.js) #sub{top:100%}
+footer .social{display:flex;gap:1rem;list-style:none;padding:0;margin:1.5rem 0 0}
+footer .social a{display:block;padding:0;border-radius:12px}
+footer .social li:first-child a{border-radius:50%}
+.social svg{display:block;width:3rem;height:3rem;transition:transform .15s}
+.social a:hover svg{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.social svg{transition:none}}
