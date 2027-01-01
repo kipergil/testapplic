@@ -152,3 +152,10 @@ Not written:
 - **What a new roof or repair costs.** The strongest demand of all. It needs the firm's real price ranges.
 
 **Linkable asset:** `/roof-problems`, which explains how it rates urgency and invites others to cite it. It has no `Dataset` markup because it is advice, not data.
+
+## Phase 4: off-site and search engine setup (1 January 2027)
+
+- `docs/seo-outreach.md`: domain move, Google Business Profile, Search Console, Bing, links, and the routine for each update
+- `scripts/indexnow.py` and its key file. Nothing has been sent: it refuses to run until the domain serves the key
+- `img/badge.svg` with a snippet for partners
+- `llms.txt`
