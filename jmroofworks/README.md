@@ -18,6 +18,6 @@ The `jmroofworks` Vercel project deploys this folder.
 
 ## Photos and reviews
 
-- Photos are in `img/work/`, two files each: `name.webp` (up to 1440 px) and `name-small.webp` (720 px). To add one, copy a `<figure>` in `portfolio.html`. Hide house numbers, number plates and faces first, and re-save the photo so its location data is removed.
+- Photos are in `img/work/`, two files each: `name.webp` (up to 1440 px) and `name-small.webp` (560 px). To add one, copy a `<figure>` in `portfolio.html`. Hide house numbers, number plates and faces first, and re-save the photo so its location data is removed.
 - Reviews are in `reviews.html` and `index.html`, copied word for word from the firm's Google listing. Don't edit their wording. Update the "43 Google reviews, January 2027" line on both pages when it changes.
 - Two reviews with identical wording under different names were left out on purpose.
